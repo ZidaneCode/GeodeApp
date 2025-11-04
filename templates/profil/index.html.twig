@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Profil{% endblock %}
+
+{% block body %}
+
+<div class="container mt-5 text-center">
+
+    {% if app.user %}
+        <!-- Photo de profil -->
+        <img id="profilePhoto"
+             src="{{ asset('assets/uploads/pic_profile/mini/' ~ app.user.photo) }}"
+             class="rounded-circle shadow-sm mb-3"
+             style="width:150px; height:150px; object-fit:cover;"
+             alt="Photo de profil">
+
+        <h1>{{ app.user.firstName }} {{ app.user.lastName }}</h1>
+
+        <!-- Bouton pour ouvrir la modale -->
+        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editPhotoModal">
+            🖋️ Modifier ma photo
+        </button>
+
+        <!-- MODALE Bootstrap -->
+        <div class="modal fade" id="editPhotoModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content p-3">
+                    <h5 class="text-center">Modifier ma photo de profil</h5>
+
+                    {{ form_start(formPicture) }}
+                        {{ form_row(formPicture.photo) }}
+                        <div class="text-center mt-2">
+                            <button type="submit" class="btn btn-primary">Enregistrer</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        </div>
+                    {{ form_end(formPicture) }}
+
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+        <!-- Message pour utilisateur non connecté -->
+        <div class="alert alert-warning mt-5">
+            <h4>Vous devez être connecté pour accéder à votre profil.</h4>
+            <a href="{{ path('app_login') }}" class="btn btn-primary mt-3">Se connecter</a>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

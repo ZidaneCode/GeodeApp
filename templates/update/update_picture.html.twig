@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier ma photo{% endblock %}
+
+{% block body %}
+	<div class="container mt-5">
+		<div class="card shadow-lg border-0 mx-auto" style="max-width: 500px;">
+			<div class="card-body">
+				<h4 class="mb-4 text-center">🖼️ Modifier ma photo de profil</h4>
+
+				{{ form_start(formPicture) }}
+					<div class="mb-3">
+						{{ form_label(formPicture.photo, 'Choisir une nouvelle photo', {'label_attr': {'class': 'form-label'}}) }}
+						{{ form_widget(formPicture.photo, {'attr': {'class': 'form-control'}}) }}
+						{{ form_errors(formPicture.photo) }}
+					</div>
+
+					<div class="text-center">
+						<button type="submit" class="btn btn-primary">Mettre à jour</button>
+						<a href="{{ path('app_profil') }}" class="btn btn-secondary ms-2">Annuler</a>
+					</div>
+				{{ form_end(formPicture) }}
+			</div>
+		</div>
+	</div>
+{% endblock %}

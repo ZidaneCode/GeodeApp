@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-lg shadow-sm" style="background: linear-gradient(90deg, #005f73, #0a9396, #94d2bd);">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold text-light" href="{{ path('app_home') }}" style="letter-spacing: 1px;">
+      ⵣ Geode
+    </a>
+
+    <button class="navbar-toggler text-white border-0" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <!-- Menu principal -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link text-white fw-semibold" href="{{ path('app_home') }}">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="#">À propos</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" id="sectionsDropdown" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            Sections
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Mes projets</a></li>
+            <li><a class="dropdown-item" href="#">Candidats</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Contact</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <!-- Partie droite : connexion / déconnexion -->
+      <div class="d-flex align-items-center gap-2">
+        {% if app.user %}
+          <a href="{{ path('app_profil') }}" class="btn btn-outline-light btn-sm">Mon profil</a>
+          <a href="{{ path('app_logout') }}" class="btn btn-warning btn-sm text-dark fw-bold"> Déconnexion</a>
+        {% else %}
+          <a href="{{ path('app_login') }}" class="btn btn-light btn-sm">Connexion</a>
+          <a href="{{ path('app_register') }}" class="btn btn-warning btn-sm text-dark fw-bold">S’inscrire</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>

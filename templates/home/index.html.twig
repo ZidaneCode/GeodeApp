@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Geode
+{% endblock %}
+
+{% block stylesheets %}
+	<link rel="stylesheet" href="{{ asset('assets/css/home.css') }}">
+{% endblock %}
+
+{% block body %}
+	<section class="hero-section">
+		<div class="container">
+			<h1 class="hero-title">
+				Bienvenue sur
+				<span class="highlight">Geode</span>
+			</h1>
+			<p class="hero-subtitle">
+				Une plateforme innovante pour mieux connaître un candidat,<br>
+				car un CV seul ne suffit pas à révéler ses vraies compétences.
+			</p>
+
+			<div class="token-search">
+				<h3> Recruteur ? Trouvez le candidat qu’il vous faut</h3>
+				<form action="{{ path('app_search_token') }}" method="get" class="token-form">
+					<input type="text" name="token" placeholder="Entrez le token du candidat..." required>
+					<button type="submit" class="btn-token">Rechercher</button>
+				</form>
+			</div>
+		</div>
+	</section>
+
+	<section class="about-section">
+		<div class="container">
+			<h2>À propos de moi</h2>
+			<p>
+				Je suis
+				<strong>Zidane REDJDAL</strong>, diplômé en
+				<em>Administration et Sécurité des Réseaux et Systèmes Informatiques</em>.
+			</p>
+
+			<p>
+				Développeur
+				<strong>Full-Stack</strong>
+				passionné par les technologies modernes,
+				        je conçois des
+				<strong>sites web</strong>,
+				<strong>applications desktop</strong>
+				et
+				<strong>mobiles</strong>
+				sur mesure.
+			</p>
+
+			<p>
+				Mon objectif est d’aider entreprises et candidats à mieux se comprendre grâce à Geode.
+			</p>
+
+			<p>
+				J’anime aussi des
+				<strong>cours de développement</strong>
+				pour enseigner les langages et architectures modernes.
+			</p>
+		</div>
+	</section>
+{% endblock %}
