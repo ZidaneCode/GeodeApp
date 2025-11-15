@@ -1,0 +1,211 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profil Candidat{% endblock %}
+
+{% block body %}
+
+<style>
+    .dashboard-card {
+        transition: .3s ease;
+        cursor: pointer;
+        border-radius: 12px;
+    }
+    .dashboard-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    .dashboard-section {
+        display: none;
+        animation: fadeIn .4s ease;
+    }
+    .dashboard-section.active {
+        display: block;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="container mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex align-items-center mb-4">
+        {% if candidate.photo %}
+            <img src="{{ asset('assets/uploads/pic_profile/mini/' ~ candidate.photo) }}"
+                 class="rounded-circle me-4 shadow"
+                 style="width: 90px; height: 90px; object-fit: cover;">
+        {% endif %}
+
+        <div>
+            <h2 class="mb-1">{{ candidate.firstName }} {{ candidate.lastName }}</h2>
+            <p class="mb-0"><strong>Email :</strong> {{ candidate.email }}</p>
+            <p class="mb-0"><strong>Téléphone :</strong> {{ candidate.numbrePhone }}</p>
+            <p class="mb-0"><strong>Token :</strong> {{ candidate.geodeAccessToken }}</p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD CARDS -->
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card dashboard-card p-4 text-center" data-target="skills">
+                <i class="bi bi-lightning-charge fs-1 text-primary"></i>
+                <h5 class="mt-2">Compétences</h5>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card dashboard-card p-4 text-center" data-target="experiences">
+                <i class="bi bi-briefcase fs-1 text-success"></i>
+                <h5 class="mt-2">Expériences détaillées</h5>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card dashboard-card p-4 text-center" data-target="formations">
+                <i class="bi bi-mortarboard fs-1 text-warning"></i>
+                <h5 class="mt-2">Formations</h5>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card dashboard-card p-4 text-center" data-target="projects">
+                <i class="bi bi-folder fs-1 text-info"></i>
+                <h5 class="mt-2">Projets réalisés</h5>
+            </div>
+        </div>
+
+        <!-- AUTRES SECTIONS (VIDES AVEC #) -->
+
+        <div class="col-md-4">
+            <div class="card dashboard-card p-4 text-center" data-target="certificates">
+                <i class="bi bi-patch-check fs-1 text-secondary"></i>
+                <h5 class="mt-2">Certifications</h5>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card dashboard-card p-4 text-center" data-target="links">
+                <i class="bi bi-link-45deg fs-1 text-dark"></i>
+                <h5 class="mt-2">Liens</h5>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card dashboard-card p-4 text-center" data-target="hobbies">
+                <i class="bi bi-emoji-smile fs-1 text-danger"></i>
+                <h5 class="mt-2">Loisirs</h5>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card dashboard-card p-4 text-center" data-target="video">
+                <i class="bi bi-camera-video fs-1 text-purple"></i>
+                <h5 class="mt-2">Vidéo Présentation</h5>
+            </div>
+        </div>
+
+    </div>
+
+    <hr class="my-4">
+
+    <!-- CONTENT SECTIONS -->
+
+    <!-- COMPÉTENCES -->
+    <div id="skills" class="dashboard-section">
+        <h3>Compétences</h3>
+        <ul>
+            {% for c in candidate.competences %}
+                {% if c.isPublic %}
+                    <li>{{ c.name }} ({{ c.level }}/5)</li>
+                {% endif %}
+                
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- EXPÉRIENCES -->
+    <div id="experiences" class="dashboard-section">
+        <h3>Expériences détaillées</h3>
+        {% for exp in candidate.experiences %}
+            {% if exp.isPublic %}
+                <div class="mb-3">
+                <strong>{{ exp.title }}</strong> — {{ exp.company }}<br>
+                {{ exp.startDate|date('m/Y') }} -
+                {% if exp.endDate %}{{ exp.endDate|date('m/Y') }}{% else %}En cours{% endif %}<br>
+                {% if exp.contractType %}<i>Type : {{ exp.contractType }}</i>{% endif %}
+                <p>{{ exp.description }}</p>
+            </div>
+            {% endif %}
+            
+        {% endfor %}
+    </div>
+
+    <!-- FORMATIONS -->
+    <div id="formations" class="dashboard-section">
+        <h3>Formations</h3>
+        {% for f in candidate.formations %}
+           {% if f.isPublic %}
+            <p><strong>{{ f.title }}</strong> — {{ f.institution }}</p>
+           {% endif %}
+           
+        {% endfor %}
+    </div>
+
+    <!-- PROJETS -->
+    <div id="projects" class="dashboard-section">
+        <h3>Projets réalisés</h3>
+        {% for p in candidate.projects %}
+            {% if p.isPublic %}
+            <div class="mb-3">
+                <strong>{{ p.title }}</strong><br>
+                {% if p.demoLink %}
+                    <a href="#" target="_blank">Voir le projet</a><br>
+                {% endif %}
+                <p>{{ p.description }}</p>
+            </div>{% endif %}
+            
+        {% endfor %}
+    </div>
+
+    <!-- CERTIFICATIONS (VIDE) -->
+    <div id="certificates" class="dashboard-section">
+        <h3>Certifications</h3>
+        <p>Aucune information.</p>
+    </div>
+
+    <!-- LIENS (VIDE) -->
+    <div id="links" class="dashboard-section">
+        <h3>Liens</h3>
+        <p><a href="#">Aucun lien disponible</a></p>
+    </div>
+
+    <!-- LOISIRS (VIDE) -->
+    <div id="hobbies" class="dashboard-section">
+        <h3>Loisirs</h3>
+        <p>Aucune information.</p>
+    </div>
+
+    <!-- VIDÉO (VIDE) -->
+    <div id="video" class="dashboard-section">
+        <h3>Vidéo présentation</h3>
+        <a href="#" class="btn btn-outline-primary">Aucune vidéo disponible</a>
+    </div>
+
+</div>
+
+<!-- JS pour afficher les sections -->
+<script>
+    document.querySelectorAll(".dashboard-card").forEach(card => {
+        card.addEventListener("click", () => {
+            document.querySelectorAll(".dashboard-section").forEach(s => s.classList.remove("active"));
+            const section = document.getElementById(card.dataset.target);
+            if (section) section.classList.add("active");
+
+            window.scrollTo({top: section.offsetTop - 50, behavior: "smooth"});
+        });
+    });
+</script>
+
+{% endblock %}

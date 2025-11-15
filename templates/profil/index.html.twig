@@ -1,51 +1,83 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mon Profil{% endblock %}
+{% block title %} Mon Profil | Geode
+{% endblock %}
 
 {% block body %}
+	<div class="container mt-5 mb-5">
 
-<div class="container mt-5 text-center">
+		{% if app.user %}
+			<!-- En-tête du profil -->
+			<div class="card shadow-sm border-0 mb-4">
+				<div class="card-body d-flex flex-wrap align-items-center justify-content-between">
+					<div class="d-flex align-items-center mb-3 mb-md-0">
+						<img src="{{ asset('assets/uploads/pic_profile/mini/' ~ app.user.photo) }}" alt="Photo de profil" class="rounded-circle shadow-sm me-3" style="width: 120px; height: 120px; object-fit: cover;">
+						<div>
+							<h3 class="fw-bold mb-0">{{ app.user.firstName }}
+								{{ app.user.lastName }}</h3>
+							<p class="text-muted mb-0">{{ app.user.email }}</p>
+						</div>
+					</div>
 
-    {% if app.user %}
-        <!-- Photo de profil -->
-        <img id="profilePhoto"
-             src="{{ asset('assets/uploads/pic_profile/mini/' ~ app.user.photo) }}"
-             class="rounded-circle shadow-sm mb-3"
-             style="width:150px; height:150px; object-fit:cover;"
-             alt="Photo de profil">
+					<div class="d-flex align-items-center">
+						<button class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#editPhotoModal">
+							Modifier photo
+						</button>
 
-        <h1>{{ app.user.firstName }} {{ app.user.lastName }}</h1>
+						<!-- Dropdown "Ajouter une section" -->
+						<div class="nav-item dropdown">
+							<button class="btn btn-primary dropdown-toggle" type="button" id="sectionsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+								Ajouter une section
+							</button>
+							<ul class="dropdown-menu" aria-labelledby="sectionsDropdown">
+								<li>
+									<a class="dropdown-item" href="{{ path('app_formation_add') }}">Formation</a>
+								</li>
+								<li>
+									<a class="dropdown-item" href="{{ path('app_experience_add') }}">Expérience</a>
+								</li>
+								<li>
+									<a class="dropdown-item" href="{{ path('app_project_add') }}">Projet</a>
+								</li>
+								<li>
+									<a class="dropdown-item" href="{{ path('app_competence_add') }}">Compétence</a>
+								</li>
+								<li>
+									<a class="dropdown-item" href="#">Autre</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
 
-        <!-- Bouton pour ouvrir la modale -->
-        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editPhotoModal">
-            🖋️ Modifier ma photo
-        </button>
+			{% include "_partials/_infoUser.html.twig" %}
+			<!-- affichage des section  : -->
+			{% include "_partials/_section.html.twig" %}
 
-        <!-- MODALE Bootstrap -->
-        <div class="modal fade" id="editPhotoModal" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content p-3">
-                    <h5 class="text-center">Modifier ma photo de profil</h5>
+			<!-- Modale : Modifier la photo -->
+			<div class="modal fade" id="editPhotoModal" tabindex="-1" aria-hidden="true">
+				<div class="modal-dialog modal-dialog-centered">
+					<div class="modal-content p-3">
+						<h5 class="text-center mb-3">Modifier ma photo de profil</h5>
+						{{ form_start(pictureForm) }}
+						{{ form_row(pictureForm.photo) }}
+						<div class="text-center mt-3">
+							<button type="submit" class="btn btn-primary">Enregistrer</button>
+							<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+						</div>
+						{{ form_end(pictureForm) }}
+					</div>
+				</div>
+			</div>
 
-                    {{ form_start(formPicture) }}
-                        {{ form_row(formPicture.photo) }}
-                        <div class="text-center mt-2">
-                            <button type="submit" class="btn btn-primary">Enregistrer</button>
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
-                        </div>
-                    {{ form_end(formPicture) }}
+		{% else %}
+			<!-- Si non connecté -->
+			<div class="alert alert-warning text-center mt-5">
+				<h4>Vous devez être connecté pour accéder à votre profil.</h4>
+				<a href="{{ path('app_login') }}" class="btn btn-primary mt-3">Se connecter</a>
+			</div>
+		{% endif %}
 
-                </div>
-            </div>
-        </div>
-
-    {% else %}
-        <!-- Message pour utilisateur non connecté -->
-        <div class="alert alert-warning mt-5">
-            <h4>Vous devez être connecté pour accéder à votre profil.</h4>
-            <a href="{{ path('app_login') }}" class="btn btn-primary mt-3">Se connecter</a>
-        </div>
-    {% endif %}
-</div>
-
+	</div>
 {% endblock %}

@@ -1,48 +1,81 @@
-<nav class="navbar navbar-expand-lg shadow-sm" style="background: linear-gradient(90deg, #005f73, #0a9396, #94d2bd);">
-  <div class="container-fluid">
-    <a class="navbar-brand fw-bold text-light" href="{{ path('app_home') }}" style="letter-spacing: 1px;">
-      ⵣ Geode
-    </a>
+<nav class="navbar navbar-expand-lg shadow-sm"
+     style="background: linear-gradient(90deg, #0a9396, #005f73);">
+    <div class="container-fluid">
+        <!-- Logo + Nom -->
+        <a class="navbar-brand d-flex align-items-center text-light fw-bold" href="{{ path('app_home') }}">
+            <img src="{{ asset('assets/uploads/pic_webapp/logo.png') }}" width="70" height="55"
+                 alt="Logo">
+        </a>
 
-    <button class="navbar-toggler text-white border-0" type="button" data-bs-toggle="collapse"
-      data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-      aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+        <!-- Bouton menu mobile -->
+        <button class="navbar-toggler text-light" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <!-- Menu principal -->
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link text-white fw-semibold" href="{{ path('app_home') }}">Accueil</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-white" href="#">À propos</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-white" href="#" id="sectionsDropdown" role="button"
-            data-bs-toggle="dropdown" aria-expanded="false">
-            Sections
-          </a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="#">Mes projets</a></li>
-            <li><a class="dropdown-item" href="#">Candidats</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="#">Contact</a></li>
-          </ul>
-        </li>
-      </ul>
+        <!-- Contenu du menu -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
 
-      <!-- Partie droite : connexion / déconnexion -->
-      <div class="d-flex align-items-center gap-2">
-        {% if app.user %}
-          <a href="{{ path('app_profil') }}" class="btn btn-outline-light btn-sm">Mon profil</a>
-          <a href="{{ path('app_logout') }}" class="btn btn-warning btn-sm text-dark fw-bold"> Déconnexion</a>
-        {% else %}
-          <a href="{{ path('app_login') }}" class="btn btn-light btn-sm">Connexion</a>
-          <a href="{{ path('app_register') }}" class="btn btn-warning btn-sm text-dark fw-bold">S’inscrire</a>
-        {% endif %}
-      </div>
+            {% if app.user %}
+                <!-- Section principale -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link text-light {% if app.request.get('_route') == 'app_home' %}fw-bold{% endif %}"
+                           href="{{ path('app_home') }}">
+                            <i class="bi bi-house-door-fill me-1"></i> Accueil
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-light" href="#" id="sectionsDropdown"
+                           role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-grid-fill me-1"></i> Mes sections
+                        </a>
+                        <ul class="dropdown-menu shadow-sm">
+                            <li><a class="dropdown-item" href="{{ path('app_cv') }}" target="_blank"><i class="bi bi-file-earmark-person me-2"></i>Mon CV</a></li>
+                            <li><a class="dropdown-item" href="{{ path('app_profil') }}"><i class="bi bi-person-lines-fill me-2"></i>Profil</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-folder2-open me-2"></i>Mes projets</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear-fill me-2"></i>Paramètres</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Lien admin visible uniquement pour les admins -->
+                    {% if 'ROLE_ADMIN' in app.user.roles %}
+                        <li class="nav-item ms-2">
+                            <a href="{{ path('app_admin_users') }}" class="btn btn-sm btn-danger shadow-sm fw-bold">
+                                <i class="bi bi-shield-lock-fill me-1"></i> Admin
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            {% endif %}
+
+            <!-- Zone utilisateur -->
+            <div class="d-flex align-items-center gap-3">
+                {% if app.user %}
+                    <!-- Avatar + nom -->
+                    <div class="d-flex align-items-center">
+                        {% if app.user.photo %}
+                            <img src="{{ asset('assets/uploads/pic_profile/mini/' ~ app.user.photo) }}"
+                                 alt="Photo de profil"
+                                 class="rounded-circle me-2 border border-light"
+                                 style="width: 38px; height: 38px; object-fit: cover;">
+                        {% else %}
+                            <i class="bi bi-person-circle text-white fs-4 me-2"></i>
+                        {% endif %}
+                        <span class="text-light small">{{ app.user.firstName }} {{ app.user.lastName }}</span>
+                    </div>
+
+                    <!-- Déconnexion -->
+                    <a href="{{ path('app_logout') }}" class="btn btn-outline-light btn-sm ms-2">
+                        <i class="bi bi-box-arrow-right"></i>
+                    </a>
+                {% else %}
+                    <a href="{{ path('app_login') }}" class="btn btn-light btn-sm fw-bold">Connexion</a>
+                    <a href="{{ path('app_register') }}" class="btn btn-warning btn-sm fw-bold text-dark">S’inscrire</a>
+                {% endif %}
+            </div>
+        </div>
     </div>
-  </div>
 </nav>

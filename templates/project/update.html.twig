@@ -1,0 +1,72 @@
+{# templates/project/update.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un projet | Geode{% endblock %}
+
+{% block body %}
+<div class="container mt-5 mb-5">
+
+    {% if app.user %}
+        <h2 class="mb-4">Modifier le projet : {{ project.title }}</h2>
+
+        <div class="card shadow-sm border-0 p-4">
+            {{ form_start(projectForm) }}
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    {{ form_row(projectForm.title, {'label': 'Titre du projet'}) }}
+                </div>
+                <div class="col-md-6">
+                    {{ form_row(projectForm.role, {'label': 'Rôle'}) }}
+                </div>
+                <div class="col-md-6">
+                    {{ form_row(projectForm.startedAt, {'label': 'Date de début'}) }}
+                </div>
+                <div class="col-md-6">
+                    {{ form_row(projectForm.endedAt, {'label': 'Date de fin'}) }}
+                </div>
+                <div class="col-md-6">
+                    {{ form_row(projectForm.isOngoing, {'label': 'Projet en cours'}) }}
+                </div>
+                <div class="col-12">
+                    {{ form_row(projectForm.description, {'label': 'Description'}) }}
+                </div>
+                <div class="col-md-6">
+                    {{ form_row(projectForm.technologies, {'label': 'Technologies utilisées'}) }}
+                </div>
+                <div class="col-md-6">
+                    {{ form_row(projectForm.demoLink, {'label': 'Lien de démonstration'}) }}
+                </div>
+                <div class="col-md-6">
+                    {{ form_row(projectForm.gitHubLink, {'label': 'Lien GitHub'}) }}
+                </div>
+                <div class="col-md-6">
+                    {{ form_row(projectForm.image, {'label': 'Image du projet'}) }}
+                </div>
+                <div class="col-12">
+                    {{ form_row(projectForm.isPublic, {'label': 'Visible publiquement'}) }}
+                </div>
+                <div class="col-12">
+                    {{ form_row(projectForm.isVisibleInCV, {'label': 'Visible dans le CV'}) }}
+                </div>
+            </div>
+
+            <div class="text-end mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save2 me-1"></i>Enregistrer
+                </button>
+                <a href="{{ path('app_profil') }}" class="btn btn-secondary">Annuler</a>
+            </div>
+
+            {{ form_end(projectForm) }}
+        </div>
+
+    {% else %}
+        <div class="alert alert-warning text-center mt-5">
+            <h4>Vous devez être connecté pour accéder à cette page.</h4>
+            <a href="{{ path('app_login') }}" class="btn btn-primary mt-3">Se connecter</a>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
