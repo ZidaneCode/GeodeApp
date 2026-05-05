@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Centres d'intérêt
+{% endblock %}
+
+{% block body %}
+
+	<div class="container mt-4">
+
+		<h2 class="mb-4">Ajouter un centre d'intérêt</h2>
+
+		<div class="card shadow-sm mb-4">
+			<div class="card-body">
+				{{ form_start(form) }}
+				<div class="row">
+					<div class="col-md-6 mb-3">
+						{{ form_row(form.title) }}
+					</div>
+                    <div class="col-12 mb-3">
+						{{ form_row(form.description) }}
+					</div>
+					<div class="form-check mb-3">
+						{{ form_widget(form.isVisibleInCV, {'attr': {'class': 'form-check-input'}}) }}
+						{{ form_label(form.isVisibleInCV, null, {'label_attr': {'class':'form-check-label'}}) }}
+						{{ form_errors(form.isVisibleInCV) }}
+					</div>
+					<div class="form-check mb-3">
+						{{ form_widget(form.isPublic, {'attr': {'class': 'form-check-input'}}) }}
+						{{ form_label(form.isPublic, null, {'label_attr': {'class':'form-check-label'}}) }}
+						{{ form_errors(form.isPublic) }}
+					</div>
+					
+				</div>
+
+				<div class="text-end mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save2 me-1"></i>Enregistrer
+                </button>
+            </div>
+                
+				{{ form_end(form) }}
+			</div>
+		</div>
+
+	</div>
+
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une formation | Geode
+{% endblock %}
+
+{% block body %}
+<div class="container mt-5 mb-5">
+
+	{% if app.user %}
+		{% if formation is not empty %}
+			<h2 class="mb-4">Modifier Ma formation</h2>
+		{% else %}
+			<h2 class="mb-4">Ajouter une formation</h2>
+		{% endif %}
+
+
+		<div class="card shadow-sm border-0 p-4">
+			{{ form_start(formationForm) }}
+
+			<div class="row g-3">
+
+				<div class="col-md-6">
+					{{ form_row(formationForm.title, {'label': 'Titre de la formation'}) }}
+				</div>
+
+				<div class="col-md-6">
+					{{ form_row(formationForm.institution, {'label': 'Établissement'}) }}
+				</div>
+
+				<div class="col-md-6">
+					{{ form_row(formationForm.field, {'label': 'Domaine d\'étude'}) }}
+                </div>
+
+                <div class="col-md-3">
+                   {{ form_row(formationForm.startDate, {
+                            'label': 'Date de début',
+                            'attr': {'type': 'date'}
+                    }) }}
+                    
+                </div>
+
+                <div class="col-md-3">
+                    {{ form_row(formationForm.endDate, {
+                        'label': 'Date de fin',
+                        'attr': {'type': 'date'}
+                    }) }}
+                </div>
+                
+                <div class="col-md-6 d-flex align-items-center mt-2">
+                    {{ form_row(formationForm.isCurrent, {'label': 'Formation en cours'}) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ form_row(formationForm.degree, {'label': 'Diplôme obtenu'}) }}
+                </div>
+
+
+                <div class="col-12">
+                    {{ form_row(formationForm.description, {'label': 'Description / Détails'}) }}
+                </div>
+
+                <div class="col-12">
+                    {{ form_row(formationForm.isPublic, {'label': 'Visible publiquement'}) }}
+                </div>
+                <div class="col-12">
+                    {{ form_row(formationForm.isVisibleInCV, {'label': 'Visible dans le CV'}) }}
+                </div>
+
+            </div>
+
+            <div class="text-end mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save2 me-1"></i> Enregistrer
+                </button>
+            </div>
+
+            {{ form_end(formationForm) }}
+        </div>
+
+    {% else %}
+        <div class="alert alert-warning text-center mt-5">
+            <h4>Vous devez être connecté pour accéder à cette page.</h4>
+            <a href="{{ path('app_login') }}" class="btn btn-primary mt-3">Se connecter</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

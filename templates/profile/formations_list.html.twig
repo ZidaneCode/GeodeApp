@@ -1,0 +1,119 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes Formations | Geode{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-cards.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="container mt-4 mb-5">
+    
+    <!-- En-tête -->
+    <div class="list-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <a href="{{ path('app_profile') }}" class="btn btn-outline-secondary mb-3">
+                    <i class="bi bi-arrow-left"></i> Retour au profil
+                </a>
+                <h2>
+                    <i class="bi bi-mortarboard-fill text-success"></i> 
+                    Mes Formations
+                </h2>
+                <p class="text-muted">Consultez et gérez votre parcours académique</p>
+            </div>
+            <a href="{{ path('app_formation_add') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-plus-circle"></i> Nouvelle formation
+            </a>
+        </div>
+    </div>
+    
+    <!-- Cartes des formations -->
+    {% if formations is not empty %}
+        <div class="detailed-cards-container">
+            {% for formation in formations %}
+                <div class="detailed-card">
+                    <div class="detailed-card-header formation">
+                        <h4>
+                            <i class="bi bi-mortarboard"></i> 
+                            {{ formation.title }}
+                        </h4>
+                        <p>{{ formation.institution }}</p>
+                        <span class="card-badge">
+                            {% if formation.isPublic %}
+                                <i class="bi bi-globe2"></i> Public
+                            {% else %}
+                                <i class="bi bi-lock"></i> Privé
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="detailed-card-content">
+                        <div>
+                            <div class="card-metadata">
+                                <p><i class="bi bi-calendar3"></i> 
+                                    {{ formation.startDate ? formation.startDate|date('d/m/Y') : '' }}
+                                    {% if formation.endDate %}
+                                        - {{ formation.endDate|date('d/m/Y') }}
+                                    {% elseif formation.isCurrent %}
+                                        - <span class="badge bg-success">En cours</span>
+                                    {% endif %}
+                                </p>
+                                
+                                {% if formation.field %}
+                                    <p><i class="bi bi-tag"></i> <strong>Domaine :</strong> {{ formation.field }}</p>
+                                {% endif %}
+                                
+                                {% if formation.degree %}
+                                    <p><i class="bi bi-award"></i> <strong>Diplôme :</strong> {{ formation.degree }}</p>
+                                {% endif %}
+                            </div>
+                            
+                            {% if formation.description %}
+                                <p>{{ formation.description|nl2br }}</p>
+                            {% endif %}
+                            
+                            <div class="mt-2">
+                                <span class="status-badge {% if formation.isVisibleInCV %}cv-visible{% else %}cv-hidden{% endif %}">
+                                    <i class="bi bi-file-text"></i> 
+                                    {% if formation.isVisibleInCV %}Visible dans le CV{% else %}Non visible dans le CV{% endif %}
+                                </span>
+                            </div>
+                            
+                            <div class="card-actions">
+                                <a href="{{ path('app_formation_update', {id: formation.id}) }}" 
+                                   class="btn btn-outline-primary btn-icon">
+                                    <i class="bi bi-pencil-square"></i> Modifier
+                                </a>
+                                <a href="{{ path('app_formation_delete', {id: formation.id}) }}" 
+                                   class="btn btn-outline-danger btn-icon"
+                                   onclick="return confirm('Supprimer cette formation ?');">
+                                    <i class="bi bi-trash"></i> Supprimer
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-indicator">
+                        <i class="bi bi-chevron-down"></i>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center py-5">
+            <i class="bi bi-info-circle fs-1"></i>
+            <h4 class="mt-2">Aucune formation</h4>
+            <p>Vous n'avez encore ajouté aucune formation.</p>
+            <a href="{{ path('app_formation_add') }}" class="btn btn-primary mt-2">
+                <i class="bi bi-plus-circle"></i> Ajouter une formation
+            </a>
+        </div>
+    {% endif %}
+    
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('assets/js/profile-cards.js') }}"></script>
+{% endblock %}

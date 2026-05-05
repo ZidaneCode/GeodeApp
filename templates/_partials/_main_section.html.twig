@@ -1,0 +1,150 @@
+{# ============================================
+   CARTES PRINCIPALES DU PROFIL
+   ============================================ #}
+
+{% if user.getExperiences is not empty or user.getCompetences is not empty or user.getProjects is not empty or user.getFormations is not empty %}
+    
+    <div class="profile-sections-container">
+        
+        {# === CARTE EXPÉRIENCES === #}
+        {% if user.getExperiences is not empty %}
+            <div class="main-category-card" data-url="{{ path('app_experiences_list') }}">
+                <div class="main-card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="main-card-icon">
+                        <i class="bi bi-briefcase-fill"></i>
+                    </div>
+                    <h3>Expériences</h3>
+                    <div class="main-card-count">
+                        {{ user.experiences|length }}
+                        <span>expérience(s)</span>
+                    </div>
+                </div>
+                <div class="main-card-body">
+                    <p>Gérez et visualisez toutes vos expériences professionnelles</p>
+                    <div class="main-card-footer">
+                        <span>Cliquez pour voir toutes vos expériences →</span>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+        
+        {# === CARTE COMPÉTENCES === #}
+        {% if user.getCompetences is not empty %}
+            <div class="main-category-card" data-url="{{ path('app_competences_list') }}">
+                <div class="main-card-header" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="main-card-icon">
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <h3>Compétences</h3>
+                    <div class="main-card-count">
+                        {{ user.competences|length }}
+                        <span>compétence(s)</span>
+                    </div>
+                </div>
+                <div class="main-card-body">
+                    <p>Visualisez et gérez vos compétences techniques et soft skills</p>
+                    <div class="main-card-footer">
+                        <span>Cliquez pour voir toutes vos compétences →</span>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+        
+        {# === CARTE PROJETS === #}
+        {% if user.getProjects is not empty %}
+            <div class="main-category-card" data-url="{{ path('app_projects_list') }}">
+                <div class="main-card-header" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="main-card-icon">
+                        <i class="bi bi-folder-fill"></i>
+                    </div>
+                    <h3>Projets</h3>
+                    <div class="main-card-count">
+                        {{ user.projects|length }}
+                        <span>projet(s)</span>
+                    </div>
+                </div>
+                <div class="main-card-body">
+                    <p>Découvrez et gérez tous vos projets réalisés</p>
+                    <div class="main-card-footer">
+                        <span>Cliquez pour voir tous vos projets →</span>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+        
+        {# === CARTE FORMATIONS === #}
+        {% if user.formations is not empty %}
+            <div class="main-category-card" data-url="{{ path('app_formations_list') }}">
+                <div class="main-card-header" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <div class="main-card-icon">
+                        <i class="bi bi-mortarboard-fill"></i>
+                    </div>
+                    <h3>Formations</h3>
+                    <div class="main-card-count">
+                        {{ user.formations|length }}
+                        <span>formation(s)</span>
+                    </div>
+                </div>
+                <div class="main-card-body">
+                    <p>Consultez et gérez votre parcours académique</p>
+                    <div class="main-card-footer">
+                        <span>Cliquez pour voir toutes vos formations →</span>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+        
+        {# === CARTE LANGUES === #}
+        {% if user.languages is defined and user.languages is not empty %}
+            <div class="main-category-card" data-url="{{ path('app_languages_list') }}">
+                <div class="main-card-header" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <div class="main-card-icon">
+                        <i class="bi bi-chat-dots-fill"></i>
+                    </div>
+                    <h3>Langues</h3>
+                    <div class="main-card-count">
+                        {{ user.languages|length }}
+                        <span>langue(s)</span>
+                    </div>
+                </div>
+                <div class="main-card-body">
+                    <p>Gérez vos compétences linguistiques</p>
+                    <div class="main-card-footer">
+                        <span>Cliquez pour voir toutes vos langues →</span>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+        
+        {# === CARTE CENTRES D'INTÉRÊT === #}
+        {% if user.hobbies is defined and user.hobbies is not empty %}
+            <div class="main-category-card" data-url="{{ path('app_hobbies_list') }}">
+                <div class="main-card-header" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    <div class="main-card-icon">
+                        <i class="bi bi-heart-fill"></i>
+                    </div>
+                    <h3>Centres d'intérêt</h3>
+                    <div class="main-card-count">
+                        {{ user.hobbies|length }}
+                        <span>centre(s)</span>
+                    </div>
+                </div>
+                <div class="main-card-body">
+                    <p>Partagez vos passions et loisirs</p>
+                    <div class="main-card-footer">
+                        <span>Cliquez pour voir tous vos centres d'intérêt →</span>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+        
+        
+    </div>
+    
+{% else %}
+    <div class="empty-sections-message">
+        <i class="bi bi-folder2-open"></i>
+        <h4>Aucune section pour le moment</h4>
+        <p>Commencez par ajouter une expérience, une compétence ou un projet en utilisant le bouton "Ajouter une section" ci-dessus.</p>
+    </div>
+{% endif %}

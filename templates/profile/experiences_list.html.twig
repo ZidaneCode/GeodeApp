@@ -1,0 +1,119 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes Expériences | Geode{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-cards.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="container mt-4 mb-5">
+    
+    <!-- En-tête -->
+    <div class="list-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <a href="{{ path('app_profile') }}" class="btn btn-outline-secondary mb-3">
+                    <i class="bi bi-arrow-left"></i> Retour au profil
+                </a>
+                <h2>
+                    <i class="bi bi-briefcase-fill text-primary"></i> 
+                    Mes Expériences
+                </h2>
+                <p class="text-muted">Gérez toutes vos expériences professionnelles</p>
+            </div>
+            <a href="{{ path('app_experience_add') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-plus-circle"></i> Nouvelle expérience
+            </a>
+        </div>
+    </div>
+    
+    <!-- Cartes des expériences -->
+    {% if experiences is not empty %}
+        <div class="detailed-cards-container">
+            {% for experience in experiences %}
+                <div class="detailed-card">
+                    <div class="detailed-card-header">
+                        <h4>
+                            <i class="bi bi-briefcase"></i> 
+                            {{ experience.title }}
+                        </h4>
+                        <p>{{ experience.company }}</p>
+                        <span class="card-badge">
+                            {% if experience.isPublic %}
+                                <i class="bi bi-globe2"></i> Public
+                            {% else %}
+                                <i class="bi bi-lock"></i> Privé
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="detailed-card-content">
+                        <div>
+                            <div class="card-metadata">
+                                <p><i class="bi bi-calendar3"></i> 
+                                    {{ experience.startDate ? experience.startDate|date('d/m/Y') : '' }}
+                                    {% if experience.endDate %}
+                                        - {{ experience.endDate|date('d/m/Y') }}
+                                    {% elseif experience.isCurrent %}
+                                        - <span class="badge bg-success">Actuel</span>
+                                    {% endif %}
+                                </p>
+                                
+                                {% if experience.location %}
+                                    <p><i class="bi bi-geo-alt"></i> <strong>Lieu :</strong> {{ experience.location }}</p>
+                                {% endif %}
+                                
+                                {% if experience.technologies %}
+                                    <p><i class="bi bi-code-slash"></i> <strong>Technologies :</strong> {{ experience.technologies }}</p>
+                                {% endif %}
+                            </div>
+                            
+                            {% if experience.description %}
+                                <p class="mt-2">{{ experience.description|nl2br }}</p>
+                            {% endif %}
+                            
+                            <div class="mt-2">
+                                <span class="status-badge {% if experience.isVisibleInCV %}cv-visible{% else %}cv-hidden{% endif %}">
+                                    <i class="bi bi-file-text"></i> 
+                                    {% if experience.isVisibleInCV %}Visible dans le CV{% else %}Non visible dans le CV{% endif %}
+                                </span>
+                            </div>
+                            
+                            <div class="card-actions">
+                                <a href="{{ path('app_experience_update', {'id': experience.id}) }}" 
+                                   class="btn btn-outline-primary btn-icon">
+                                    <i class="bi bi-pencil-square"></i> Modifier
+                                </a>
+                                <a href="{{ path('app_experience_delete', {'id': experience.id}) }}" 
+                                   class="btn btn-outline-danger btn-icon"
+                                   onclick="return confirm('Voulez-vous vraiment supprimer cette expérience ?');">
+                                    <i class="bi bi-trash"></i> Supprimer
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-indicator">
+                        <i class="bi bi-chevron-down"></i>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center py-5">
+            <i class="bi bi-info-circle fs-1"></i>
+            <h4 class="mt-2">Aucune expérience</h4>
+            <p>Vous n'avez encore ajouté aucune expérience professionnelle.</p>
+            <a href="{{ path('app_experience_add') }}" class="btn btn-primary mt-2">
+                <i class="bi bi-plus-circle"></i> Ajouter une expérience
+            </a>
+        </div>
+    {% endif %}
+    
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('assets/js/profile-cards.js') }}"></script>
+{% endblock %}

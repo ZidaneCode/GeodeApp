@@ -1,0 +1,9 @@
+<h3 class="cv-title">Projets</h3>
+{% for p in app.user.projects %}
+    {% if p.isVisibleInCV %}
+        <p>
+            <strong>{{ p.title }}</strong><br>
+            {{ p.description }}
+        </p>
+    {% endif %}
+{% endfor %}

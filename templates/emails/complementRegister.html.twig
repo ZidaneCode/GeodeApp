@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Activation de votre compte</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f5f7fa;
+            font-family: Arial, sans-serif;
+        }
+        .email-container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        h1 {
+            color: #2a4d69;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #333;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .token-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef3fb;
+            border-left: 4px solid #3c77dd;
+            border-radius: 5px;
+            font-size: 17px;
+            font-weight: bold;
+            color: #375a7f;
+            word-break: break-all;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 22px;
+            background: #3c77dd;
+            color: #ffffff;
+            font-size: 16px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        .footer {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #777;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+<div class="email-container">
+
+    <h1>Activation de votre compte</h1>
+
+    <p>Bonjour <strong>{{ user.firstName }} {{ user.lastName }}</strong>,</p>
+
+    <p>Merci de vous être inscrit sur <strong>Geode</strong> !  
+    Afin de finaliser votre inscription, veuillez cliquer sur le bouton suivant :</p>
+
+    <a href="{{ absolute_url(path('app_user_activation', {token: token})) }}" class="btn">
+        Activer mon compte
+    </a>
+
+    <p>Ou copiez/collez ce lien dans votre navigateur :</p>
+
+    <div class="token-box">
+        {{ absolute_url(path('app_user_activation', {token: token})) }}
+    </div>
+
+    <p>Ce lien est valable pendant 24h.</p>
+
+    <p class="footer">
+        Si vous n’êtes pas à l’origine de cette demande, vous pouvez ignorer cet e-mail.
+        <br>— L’équipe Geode
+    </p>
+
+</div>
+</body>
+</html>

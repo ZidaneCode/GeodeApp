@@ -1,0 +1,108 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Geode{% endblock %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ asset('assets/css/home.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <h1>
+      Découvrez les <span>vraies compétences</span><br>
+      derrière chaque candidat
+    </h1>
+    <p>
+      Geode permet aux recruteurs d’évaluer un candidat au-delà du CV,
+      grâce à des profils dynamiques et des données concrètes.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#search" class="btn primary">Rechercher un candidat</a>
+      <a href="#about" class="btn secondary">Découvrir Geode</a>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<section id="search" class="search-section">
+  <div class="container">
+    <h2>Recruteur ? Trouvez un candidat</h2>
+
+    <form action="{{ path('app_search_token') }}" method="get" class="token-form">
+      <input type="text" name="token" placeholder="Token du candidat" required>
+      <button type="submit">Rechercher</button>
+    </form>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps">
+  <div class="container">
+    <h2>Comment fonctionne Geode ?</h2>
+
+    <div class="step-grid">
+      <div class="step">
+        <span>1</span>
+        <h3>Création du profil</h3>
+        <p>Le candidat renseigne ses compétences et expériences réelles.</p>
+      </div>
+
+      <div class="step">
+        <span>2</span>
+        <h3>Analyse approfondie</h3>
+        <p>Geode structure les données pour une lecture claire.</p>
+      </div>
+
+      <div class="step">
+        <span>3</span>
+        <h3>Accès recruteur</h3>
+        <p>Un token unique permet de consulter le profil complet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section class="value">
+  <div class="container">
+    <h2>Pourquoi Geode ?</h2>
+
+    <ul>
+      <li>✔ Un CV ne suffit plus</li>
+      <li>✔ Évaluation humaine et technique</li>
+      <li>✔ Gain de temps pour recruteurs</li>
+      <li>✔ Mise en valeur des vrais talents</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="container">
+    <h2>À propos</h2>
+
+    <p>
+      Je suis <strong>Zidane REDJDAL</strong>, développeur Full-Stack,
+      diplômé en Administration et Sécurité des Réseaux et Systèmes.
+    </p>
+
+    <p>
+      À travers Geode, mon objectif est de créer un pont intelligent
+      entre candidats et entreprises, basé sur la compétence réelle.
+    </p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <h2>Prêt à découvrir un nouveau recrutement ?</h2>
+    <a href="#search" class="btn primary">Tester Geode</a>
+  </div>
+</section>
+
+{% endblock %}

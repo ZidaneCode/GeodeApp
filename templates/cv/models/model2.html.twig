@@ -1,0 +1,199 @@
+{# Lien CSS #}
+<link rel="stylesheet" href="{{ asset('assets/css/cv/model2.css') }}">
+
+<div
+	class="cv-two-columns" id="cv-content">
+
+	<!-- =======================
+				            COLONNE GAUCHE
+				    ======================== -->
+	<div
+		class="left">
+
+		<!-- Photo -->
+		<div class="photo">
+			{% if user.photo %}
+				<img src="{{ asset('assets/uploads/pic_profile/mini/' ~ user.photo) }}">
+			{% else %}
+				<img src="{{ asset('assets/uploads/pic_profile/default.png') }}">
+			{% endif %}
+		</div>
+
+		<!-- CONTACT -->
+		<h3>Contact</h3>
+		<ul>
+			{% if user.email %}
+				<li>{{ user.email }}</li>
+			{% endif %}
+			{% if user.numbrePhone %}
+				<li>{{ user.numbrePhone }}</li>
+			{% endif %}
+			{% if user.city %}
+				<li>{{ user.city }}-{{ user.postalCode }}</li>
+			{% endif %}
+			{% if user.linkedin %}
+				<li>
+					<a href="{{ user.linkedin }}" target="_blank">{{ user.linkedin }}</a>
+				</li>
+			{% endif %}
+			{% if user.github %}
+				<li>
+					<a href="{{ user.github }}" target="_blank">{{ user.github }}</a>
+				</li>
+			{% endif %}
+		</ul>
+
+		<!-- LANGUES -->
+		<h3>Langues</h3>
+		<ul>
+			{% for lang in user.getLanguages %}
+				<li>{{ lang.name }}
+					—
+					{{ lang.level }}</li>
+			{% endfor %}
+		</ul>
+		<!-- FORMATIONS -->
+		<!-- FORMATIONS -->
+		{% set visibleFormations = user.formations|filter(f => f.isVisibleInCV) %}
+
+		{% if visibleFormations is not empty %}
+			<h3>Formations</h3>
+
+			<ul class="left-formations">
+				{% for f in visibleFormations|sort((a,b) => b.startDate <=> a.startDate) %}
+					<li>
+						<div class="lf-title">{{ f.title }}</div>
+
+						<div class="lf-school">{{ f.institution }}</div>
+
+						<div class="lf-dates">
+							{{ f.startDate|format_date(pattern="MMM yyyy", locale="fr") }}
+							—
+							{% if f.endDate %}
+								{{ f.endDate|format_date(pattern="MMM yyyy", locale="fr") }}
+							{% else %}
+								En cours
+							{% endif %}
+						</div>
+					</li>
+				{% endfor %}
+			</ul>
+		{% endif %}
+
+
+		<!-- CENTRES D'INTÉRÊT -->
+		<h3>Centres d’intérêt</h3>
+		<ul>
+			{% for loisir in user.hobbies %}
+				<li>{{ loisir.title }}</li>
+			{% endfor %}
+		</ul>
+
+	</div>
+
+	<!-- =======================
+				            COLONNE DROITE
+				    ======================== -->
+	<div
+		class="right">
+
+		<!-- NOM COMPLET -->
+		<h1>{{ user.firstName }}
+			{{ user.lastName }}</h1>
+
+		<!-- BIO -->
+		{% if user.bio %}
+			<p class="bio">{{ user.bio }}</p>
+		{% endif %}
+
+		<!-- EXPERIENCES -->
+		{% set visibleExperiece = user.experiences|filter(e => e.isVisibleInCV) %}
+		{% if visibleExperiece is not empty %}
+			<section>
+				<h2>Expériences</h2>
+				{% for e in visibleExperiece|sort((a,b) => b.startDate <=> a.startDate) %}
+					<div class="item">
+						<div class="row-head">
+							<strong>
+								{{ e.title }}
+								{% if e.contractType %}({{ e.contractType }})
+								{% endif %}
+							</strong>
+
+							<span class="dates">
+								{{ e.startDate|format_date(pattern="MMM yyyy", locale="fr") }}
+								—
+								{% if e.endDate %}
+									{{ e.endDate|format_date(pattern="MMM yyyy", locale="fr") }}
+								{% else %}
+									En cours
+								{% endif %}
+							</span>
+						</div>
+
+						<div class="sub">{{ e.company }}</div>
+
+						{% if e.description %}
+							<p>{{ e.description }}</p>
+						{% endif %}
+					</div>
+				{% endfor %}
+			{% endif %}
+
+
+			<!-- COMPÉTENCES -->
+			{% set visibleCompetences = user.competences|filter(c => c.isVisibleInCV) %}
+			{% if visibleCompetences is not empty %}
+				<section class="item competences-section">
+					<h2>Compétences</h2>
+					{% set categories = {} %}
+					{% for c in visibleCompetences %}
+						{% set cat = c.category ?? 'Autres' %}
+						{% set categories = categories|merge({ (cat): (categories[cat] is defined ? categories[cat]|merge([c]) : [c]) }) %}
+					{% endfor %}
+					{% for category, list in categories %}
+						<p class="cat-title">{{ category }}</p>
+						<ul>
+							{% for c in list %}
+								<li>{{ c.name }}</li>
+							{% endfor %}
+						</ul>
+					{% endfor %}
+				</section>
+			{% endif %}
+			<!-- PROJETS -->
+			{% set visibleProjects = user.projects|filter(p => p.isVisibleInCV) %}
+
+			{% if visibleProjects is not empty %}
+				<section>
+					<h2>Projets</h2>
+
+					{% for p in visibleProjects|sort((a,b) => b.startedAt <=> a.startedAt) %}
+						<div class="item">
+							<div class="row-head">
+								<strong>{{ p.title }}</strong>
+
+								<span class="dates">
+									{{ p.startedAt|format_date(pattern="MMM yyyy", locale="fr") }}
+									—
+									{% if p.endedAt %}
+										{{ p.endedAt|format_date(pattern="MMM yyyy", locale="fr") }}
+									{% else %}
+										En cours
+									{% endif %}
+								</span>
+							</div>
+                            <div>
+                                <ul>
+                                <li>{{ p.description }}</li>
+                                </ul>
+                            </div>
+						</div>
+					{% endfor %}
+
+				</section>
+			{% endif %}
+
+
+		</div>
+	</div>

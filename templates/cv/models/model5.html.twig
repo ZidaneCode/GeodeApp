@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="{{ asset('assets/css/cv/model5.css') }}">
+
+<div class="cv-apple" id="cv-content">
+
+    <header>
+        <div class="photo">
+            {% if user.photo %}
+                <img src="{{ asset('assets/uploads/pic_profile/mini/' ~ user.photo) }}">
+            {% else %}
+                <img src="{{ asset('assets/uploads/pic_profile/default.png') }}">
+            {% endif %}
+        </div>
+
+        <h1>{{ user.firstName }} {{ user.lastName }}</h1>
+        <p>{{ user.email }} — {{ user.numbrePhone }}</p>
+        <p>{{ user.city }}</p>
+    </header>
+
+    <section>
+        <h2>Expériences</h2>
+        {% for e in user.experiences %}
+            <div class="item">
+                <strong>{{ e.title }}</strong> – {{ e.company }}
+                <small>{{ e.startDate|date("Y") }} → {{ e.endDate ? e.endDate|date("Y") : "En cours" }}</small>
+                <p>{{ e.description }}</p>
+            </div>
+        {% endfor %}
+    </section>
+
+    <section>
+        <h2>Formations</h2>
+        {% for f in user.formations %}
+            <div class="item">
+                <strong>{{ f.title }}</strong> – {{ f.institution }}</strong>
+                <small>{{ f.startDate|date("Y") }} - {{ f.endDate|date("Y") }}</small>
+            </div>
+        {% endfor %}
+    </section>
+
+</div>

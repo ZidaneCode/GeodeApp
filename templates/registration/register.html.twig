@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription - Geode
+{% endblock %}
+
+{% block stylesheets %}
+	<link rel="stylesheet" href="{{ asset('assets/css/register.css') }}">
+{% endblock %}
+
+{% block body %}
+	<div class="register-container">
+		<div class="register-box">
+			<h1>Créer un compte</h1>
+
+			{{ form_errors(registrationForm) }}
+
+			{{ form_start(registrationForm) }}
+			{{ form_row(registrationForm.lastName, { label: 'Nom' }) }}
+			{{ form_row(registrationForm.firstName, { label: 'Prénom' }) }}
+			{{ form_row(registrationForm.email, { label: 'Adresse email' }) }}
+			{{ form_row(registrationForm.plainPassword, { label: 'Mot de passe' }) }}
+			<a>
+				{{ form_row(registrationForm.agreeTerms, {
+    				label: 'J’accepte que mes données soient utilisées pour créer et gérer mon compte conformément à  <a href="' ~ path('app_web_privacy_policy') ~ '" target="_blank">la politique de confidentialité.</a>',
+    				label_html: true
+					
+				}) }}
+
+				<button type="submit" class="btn">S’inscrire</button>
+				{{ form_end(registrationForm) }}
+
+				<a href="{{ path('app_login') }}" class="login-link">
+					Déjà inscrit ? Connectez-vous
+				</a>
+			</div>
+		</div>
+	{% endblock %}

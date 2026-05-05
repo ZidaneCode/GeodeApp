@@ -1,0 +1,125 @@
+<link rel="stylesheet" href="{{ asset('assets/css/cv/model1.css') }}">
+
+<div class="cv-container model1" id="cv-content">
+
+    <div class="cv-grid">
+
+        {# ===================== COLONNE GAUCHE (30%) ===================== #}
+        <aside class="cv-left">
+
+            {# Photo centrée #}
+            <div class="cv-photo-wrapper">
+                {% if user.photo %}
+                    <img src="{{ asset('assets/uploads/pic_profile/mini/' ~ user.photo) }}"
+                         alt="Photo"
+                         class="cv-photo">
+                {% else %}
+                    <img src="{{ asset('assets/uploads/pic_profile/default.png') }}"
+                         alt="Photo"
+                         class="cv-photo">
+                {% endif %}
+            </div>
+
+            <div class="cv-left-section">
+                <h3>Langues</h3>
+                {% for lang in user.languages %}
+                    <p>{{ lang.name }} — {{ lang.level }}</p>
+                {% else %}
+                    <p class="text-muted small">Aucune langue renseignée</p>
+                {% endfor %}
+            </div>
+
+            <div class="cv-left-section">
+                <h3>Centres d'intérêt</h3>
+                {% for loisir in user.hobbies %}
+                    <p>{{ loisir.title }}</p>
+                {% else %}
+                    <p class="text-muted small">Non renseigné</p>
+                {% endfor %}
+            </div>
+
+            <div class="cv-left-section">
+                <h3>Permis</h3>
+                {% if user.driverLicense %}
+                    <p>{{ user.driverLicense }}</p>
+                {% else %}
+                    <p class="text-muted small">Non renseigné</p>
+                {% endif %}
+            </div>
+
+        </aside>
+
+        {# ===================== COLONNE DROITE (70%) ===================== #}
+        <main class="cv-right">
+
+            {# -------- HEADER IDENTITÉ -------- #}
+            <div class="cv-header-block">
+                <h1>{{ user.firstName }} {{ user.lastName }}</h1>
+                {% if user.city or user.postalCode %}
+                    <p>{{ user.city }} {{ user.postalCode }}</p>
+                {% endif %}
+                <p>{{ user.email }}</p>
+                <p>{{ user.numbrePhone }}</p>
+            </div>
+
+            <hr>
+
+            {# -------- EXPÉRIENCES -------- #}
+            {% set exps = user.experiences|filter(e => e.isVisibleInCV) %}
+            {% if exps is not empty %}
+                <section>
+                    <h2 class="section-title">Expériences professionnelles</h2>
+                    {% for e in exps %}
+                        <div class="cv-item">
+                            <strong>{{ e.title }}</strong> — {{ e.company }}<br>
+                            <small>
+                                {{ e.startDate|date('m/Y') }}
+                                {% if e.endDate %}
+                                    - {{ e.endDate|date('m/Y') }}
+                                {% elseif e.isCurrent %} 
+                                    - En cours
+                                {% endif %}
+                            </small>
+                            {% if e.description %}
+                                <p>{{ e.description }}</p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+
+            {# -------- FORMATIONS -------- #}
+            {% set forms = user.formations|filter(f => f.isVisibleInCV) %}
+            {% if forms is not empty %}
+                <section>
+                    <h2 class="section-title">Formations</h2>
+                    {% for f in forms %}
+                        <div class="cv-item">
+                            <strong>{{ f.title }}</strong> — {{ f.institution }}<br>
+                            <small>{{ f.startDate|date('Y') }} - {{ f.endDate|date('Y') }}</small>
+                        </div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+
+            {# -------- PROJETS -------- #}
+            {% set projs = user.projects|filter(p => p.isVisibleInCV) %}
+            {% if projs is not empty %}
+                <section>
+                    <h2 class="section-title">Projets</h2>
+                    {% for p in projs %}
+                        <div class="cv-item">
+                            <strong>{{ p.title }}</strong>
+                            {% if p.description %}
+                                <p>{{ p.description }}</p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+
+        </main>
+
+    </div>
+
+</div>

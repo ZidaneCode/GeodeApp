@@ -1,0 +1,39 @@
+<div class="cv-header">
+
+    {# ==== PHOTO DE PROFIL ==== #}
+    {% if user.photo %}
+        <img src="{{ asset('assets/uploads/pic_profile/mini/' ~ user.photo) }}" 
+             alt="Photo de profil"
+             class="cv-photo">
+    {% else %}
+        <img src="{{ asset('assets/uploads/pic_profile/default.png') }}" 
+             alt="Photo de profil"
+             class="cv-photo">
+    {% endif %}
+
+    <div class="cv-header-info">
+        
+        <h1>{{ user.firstName }} {{ user.lastName }}</h1>
+
+        <p><strong>Adresse :</strong> {{ user.city }} {{ user.postalCode }}</p>
+        <p><strong>Email :</strong> {{ user.email }}</p>
+        <p><strong>Téléphone :</strong> {{ user.numbrePhone }}</p>
+
+        {# ==== ÂGE (optionnel) ==== #}
+        {% if user.birthdaye is defined and user.birthdaye %}
+            {% set age = date().diff(user.birthdaye).y %}
+            <p><strong>Âge :</strong> {{ age }} ans</p>
+        {% endif %}
+
+        {# ==== GEODE TOKEN ==== #}
+        {% if user.geodeAccessToken %}
+            <p>
+                <strong>Geode Token :</strong>
+                <a href="/search/token?token={{ user.geodeAccessToken }}" target="_blank">
+                    {{ user.geodeAccessToken }}
+                </a>
+            </p>
+        {% endif %}
+    </div>
+
+</div>

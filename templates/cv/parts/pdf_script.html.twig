@@ -1,0 +1,31 @@
+{# templates/cv/parts/pdf_script.html.twig #}
+
+<div class="text-center mt-4">
+    <button id="btn-download" class="btn btn-success">
+        <i class="bi bi-download"></i> Télécharger en PDF
+    </button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("btn-download");
+    const cv = document.getElementById("cv-content");
+
+    if (btn && cv) {
+        btn.addEventListener("click", function () {
+            const opt = {
+                margin: [5, 5, 5, 5],
+                filename: 'CV_{{ user.lastName }}_{{ user.firstName }}_Geode.pdf',
+                image: { type: 'jpeg', quality: 1 },
+                html2canvas: { scale: 3, useCORS: true, scrollY: 0 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            html2pdf().set(opt).from(cv).save();
+        });
+    }
+});
+</script>

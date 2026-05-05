@@ -1,0 +1,205 @@
+<nav class="navbar navbar-expand-lg sticky-top">
+	<div
+		class="container-fluid px-3 px-lg-5">
+
+		<!-- LOGO -->
+		<a class="navbar-brand d-flex align-items-center" href="{{ path('app_home') }}">
+			<div class="logo-wrapper">
+				<img src="{{ asset('assets/uploads/pic_webapp/logo.png') }}" alt="Logo" class="logo-img">
+				<span class="brand-text">Geode</span>
+			</div>
+		</a>
+
+		<!-- TOGGLER MOBILE -->
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+
+		<div class="collapse navbar-collapse" id="mainNavbar">
+
+			{% if app.user %}
+				<!-- MENU PRINCIPAL -->
+				<ul
+					class="navbar-nav mx-auto mb-2 mb-lg-0">
+
+					<!-- Accueil -->
+					<li class="nav-item">
+						<a class="nav-link {% if app.request.get('_route') == 'app_home' %}active{% endif %}" href="{{ path('app_home') }}">
+							<i class="bi bi-house-door"></i>
+							<span>Accueil</span>
+						</a>
+					</li>
+
+					<!-- CV -->
+					<li class="nav-item">
+						<a class="nav-link" href="{{ path('app_cv') }}" target="_blank">
+							<i class="bi bi-file-earmark-person"></i>
+							<span>CV</span>
+						</a>
+					</li>
+
+					<!-- PARAMÈTRES -->
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+							<i class="bi bi-gear"></i>
+							<span>Paramètres</span>
+						</a>
+						<ul class="dropdown-menu">
+							<li>
+								<a class="dropdown-item" href="{{ path('app_profile') }}">
+									<i class="bi bi-person"></i>
+									Mon profil
+								</a>
+							</li>
+							<li>
+								<a class="dropdown-item" href="{{ path("update_passe") }}">
+									<i class="bi bi-key"></i>
+									Mot de passe
+								</a>
+							</li>
+							<li><hr class="dropdown-divider"></li>
+							<li>
+								<button class="dropdown-item" onclick="confirmTokenGeneration(); return false;">
+									<i class="bi bi-arrow-repeat"></i>
+									Générer un nouveau token
+								</button>
+							</li>
+							<li>
+								<button type="button" id="deleteAccountBtn" class="dropdown-item text-danger">
+									<i class="bi bi-trash"></i>
+									Supprimer mon compte
+								</button>
+							</li>
+						</ul>
+					</li>
+
+					<!-- ADMIN BADGE -->
+					{% if 'ROLE_ADMIN' in app.user.roles %}
+						<li class="nav-item">
+							<a class="nav-link admin-badge" href="{{ path('app_admin_users') }}">
+								<i class="bi bi-shield-lock"></i>
+								<span>Admin</span>
+							</a>
+						</li>
+					{% endif %}
+
+				</ul>
+			{% endif %}
+
+			<!-- ZONE UTILISATEUR -->
+			<div class="user-area">
+				{% if app.user %}
+					<div class="dropdown">
+						<button class="user-dropdown-trigger" data-bs-toggle="dropdown">
+							<div class="user-avatar">
+								{% if app.user.photo %}
+									<img src="{{ asset('assets/uploads/pic_profile/mini/' ~ app.user.photo) }}" alt="Avatar">
+								{% else %}
+									<i class="bi bi-person-fill"></i>
+								{% endif %}
+							</div>
+							<span class="user-name">{{ app.user.firstName }}</span>
+							<i class="bi bi-chevron-down dropdown-icon"></i>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end">
+							<li>
+								<a class="dropdown-item" href="{{ path('app_profile') }}">
+									<i class="bi bi-person"></i>
+									Mon profil
+								</a>
+							</li>
+							<li><hr class="dropdown-divider"></li>
+							<li>
+								<a class="dropdown-item text-danger" href="{{ path('app_logout') }}">
+									<i class="bi bi-box-arrow-right"></i>
+									Déconnexion
+								</a>
+							</li>
+						</ul>
+					</div>
+				{% else %}
+					<div class="auth-buttons">
+						<a href="{{ path('app_login') }}" class="btn-login">Connexion</a>
+						<a href="{{ path('app_register') }}" class="btn-register">Inscription</a>
+					</div>
+				{% endif %}
+			</div>
+
+		</div>
+	</div>
+</nav>
+
+<script>
+// Attendre que le DOM soit chargé
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // Suppression de compte
+    const deleteBtn = document.getElementById('deleteAccountBtn');
+    if (deleteBtn) {
+        deleteBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            let action = confirm("Voulez-vous télécharger vos données avant de supprimer votre compte ?\n✓ OK = Télécharger\n✗ Annuler = Supprimer directement");
+            
+            if (action) {
+                fetch("{{ path('app_export_user_json') }}")
+                    .then(response => response.blob())
+                    .then(blob => {
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = "mes_donnees_geode.json";
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        window.URL.revokeObjectURL(url);
+                        alert("✅ Téléchargement terminé. Vous pouvez maintenant supprimer votre compte.");
+                    })
+                    .catch(err => {
+                        console.error("Erreur :", err);
+                        alert("❌ Erreur lors du téléchargement. Veuillez réessayer.");
+                    });
+            } else {
+                let confirmDelete = confirm("⚠️ Voulez-vous vraiment supprimer votre compte ? Cette action est irréversible !");
+                if (confirmDelete) {
+                    window.location.href = "{{ path('delete_my_profil') }}";
+                }
+            }
+        });
+    }
+    
+    // Génération de token - Chercher le bouton manuellement
+    const allButtons = document.querySelectorAll('.dropdown-item');
+    let tokenBtn = null;
+    
+    for (let btn of allButtons) {
+        if (btn.textContent.includes('Générer') && btn.textContent.includes('token')) {
+            tokenBtn = btn;
+            break;
+        }
+    }
+    
+    if (tokenBtn) {
+        // Supprimer l'attribut onclick existant
+        tokenBtn.removeAttribute('onclick');
+        
+        // Ajouter un nouvel écouteur
+        tokenBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            let message = "⚠️ GÉNÉRATION D'UN NOUVEAU TOKEN ⚠️\n\n";
+            message += "Cette action va :\n";
+            message += "• Rendre INACCESSIBLES tous vos anciens CV\n";
+            message += "• Bloquer les recruteurs avec l'ancien lien\n";
+            message += "• Créer un nouveau lien pour vos futures candidatures\n\n";
+            message += "Voulez-vous vraiment continuer ?";
+            
+            if (confirm(message)) {
+                window.location.href = "{{ path('app_setting_generate_new_token') }}";
+            }
+        });
+    }
+});
+</script>
