@@ -15,6 +15,7 @@ RUN composer install --no-dev --optimize-autoloader --no-scripts --no-plugins
 
 EXPOSE 8080
 
-CMD php bin/console doctrine:migrations:migrate --no-interaction --env=prod && \
-    php -S 0.0.0.0:${PORT:-8080} -t public
+COPY start.sh /app/start.sh
+RUN chmod +x /app/start.sh
+CMD ["/bin/bash", "/app/start.sh"]
     
