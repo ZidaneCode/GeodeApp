@@ -20,12 +20,21 @@ class RegistrationFormType extends AbstractType
         $builder
             ->add('lastName')
             ->add('firstName')
-            ->add('email',EmailType::class)
-            ->add('agreeTerms', CheckboxType::class, [
+            ->add('email', EmailType::class)
+            ->add('agreeCgu', CheckboxType::class, [
                 'mapped' => false,
                 'constraints' => [
                     new IsTrue([
-                        'message' => 'You should agree to our terms.',
+                        'message' => 'Vous devez accepter les CGU.',
+                    ]),
+                ],
+            ])
+
+            ->add('agreePrivacy', CheckboxType::class, [
+                'mapped' => false,
+                'constraints' => [
+                    new IsTrue([
+                        'message' => 'Vous devez accepter la politique de confidentialité.',
                     ]),
                 ],
             ])

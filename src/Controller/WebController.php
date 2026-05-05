@@ -19,4 +19,10 @@ final class WebController extends AbstractController
     {
         return $this->render('web/politique-confidentialite.html.twig');
     }
+    #[Route('/conditions générales d’utilisation', name: 'app_cgu')]
+    public function Cgu(): Response
+    {
+        return $this->render('web/CGU.html.twig');
+    }
+    
 }

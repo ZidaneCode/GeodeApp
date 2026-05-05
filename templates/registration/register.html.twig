@@ -19,11 +19,15 @@
 			{{ form_row(registrationForm.firstName, { label: 'Prénom' }) }}
 			{{ form_row(registrationForm.email, { label: 'Adresse email' }) }}
 			{{ form_row(registrationForm.plainPassword, { label: 'Mot de passe' }) }}
-			<a>
-				{{ form_row(registrationForm.agreeTerms, {
-    				label: 'J’accepte que mes données soient utilisées pour créer et gérer mon compte conformément à  <a href="' ~ path('app_web_privacy_policy') ~ '" target="_blank">la politique de confidentialité.</a>',
+			
+				{{ form_row(registrationForm.agreeCgu, {
+    				label: 'J’accepte les <a href="' ~ path('app_cgu') ~ '" target="_blank" rel="noopener noreferrer">conditions générales d’utilisation</a>.',
     				label_html: true
-					
+})				 }}
+
+				{{ form_row(registrationForm.agreePrivacy, {
+    				label: 'J’accepte la <a href="' ~ path('app_web_privacy_policy') ~ '" target="_blank" rel="noopener noreferrer">politique de confidentialité</a> et le traitement de mes données personnelles.',
+    				label_html: true
 				}) }}
 
 				<button type="submit" class="btn">S’inscrire</button>

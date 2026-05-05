@@ -1,135 +1,84 @@
 <footer class="site-footer">
+
 <style>
-/* FOOTER */
 .site-footer {
-    background-color: #1e293b; /* sombre et professionnel */
+    background-color: #1e293b;
     color: #f1f5f9;
-    padding: 2rem 1rem 1rem 1rem;
-    font-family: 'Inter', sans-serif;
+    padding: 2rem 1rem;
+    font-family: Arial, sans-serif;
+    margin-top: 3rem;
 }
 
 .footer-container {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 2rem;
-    max-width: 1200px;
+    max-width: 1000px;
     margin: auto;
+    text-align: center;
 }
 
-.footer-section h3 {
-    margin-bottom: 1rem;
-    font-size: 1.1rem;
-    color: #38bdf8; /* couleur Geode */
+.footer-brand h2 {
+    color: #38bdf8;
+    margin-bottom: 0.5rem;
 }
 
-.footer-section p,
-.footer-section ul,
-.footer-section li {
-    margin: 0.3rem 0;
+.footer-brand p {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-links {
+    margin-bottom: 1.5rem;
     font-size: 0.9rem;
     color: #cbd5e1;
 }
 
-.footer-links ul {
-    list-style: none;
-    padding: 0;
-}
-
 .footer-links a {
-    color: #cbd5e1;
+    color: #38bdf8;
     text-decoration: none;
-    transition: color 0.2s ease;
 }
 
 .footer-links a:hover {
-    color: #38bdf8;
-}
-
-.footer-social .social-icons {
-    display: flex;
-    gap: 0.8rem;
-    margin-bottom: 0.5rem;
-}
-
-.footer-social .social-icons a {
-    font-size: 1.2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    background-color: #334155;
-    border-radius: 50%;
-    color: #f1f5f9;
-    transition: all 0.2s ease;
-    text-decoration: none;
-}
-
-.footer-social .social-icons a:hover {
-    background-color: #38bdf8;
-    color: #1e293b;
+    text-decoration: underline;
 }
 
 .footer-bottom {
-    text-align: center;
-    margin-top: 2rem;
-    font-size: 0.85rem;
-    color: #94a3b8;
     border-top: 1px solid #334155;
     padding-top: 1rem;
+    font-size: 0.8rem;
+    color: #94a3b8;
 }
-
-/* RESPONSIVE */
-@media (max-width: 768px) {
-    .footer-container {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-
-    .footer-section {
-        width: 100%;
-    }
-
-    .footer-social .social-icons {
-        justify-content: center;
-    }
-}
-
 </style>
-    <div class="footer-container">
-        <!-- LOGO + DESCRIPTION -->
-        <div class="footer-section footer-brand">
-            <h2>Geode</h2>
-            <p>Connectez les talents avec les meilleures opportunités.</p>
-        </div>
 
-        <!-- LIENS UTILES -->
-        <div class="footer-section footer-links">
-            <h3>Liens utiles</h3>
-            <ul>
-                <li><a href="/">Accueil</a></li>
-                <li><a href="/candidats">Candidats</a></li>
-                <li><a href="/entreprises">Entreprises</a></li>
-                <li><a href="/contact">Contact</a></li>
-            </ul>
-        </div>
+<div class="footer-container">
 
-        <!-- CONTACT & RESEAUX -->
-        <div class="footer-section footer-social">
-            <h3>Nous suivre</h3>
-            <div class="social-icons">
-                <a href="#" target="_blank" title="Site web">🌐</a>
-                <a href="#" target="_blank" title="Twitter">🐦</a>
-                <a href="#" target="_blank" title="LinkedIn">🔗</a>
-                <a href="#" target="_blank" title="Instagram">📸</a>
-            </div>
-            <p>Email: contact@geode.com</p>
-        </div>
+    <!-- LOGO / NOM -->
+    <div class="footer-brand">
+        <h2>Geode</h2>
+        <p>Créateur de CV simple, rapide et gratuit.</p>
     </div>
 
+    <!-- LIENS LÉGAUX UNIQUES (IMPORTANT POUR TON CAS) -->
+    <div class="footer-links">
+        <p>
+            <a href="{{ path('app_cgu') }}">Conditions d'utilisation</a>
+            •
+            <a href="{{ path('app_web_privacy_policy') }}">Politique de confidentialité</a>
+            •
+            <a href="{{ path('app_web_legal_notice') }}">Mentions légales</a>
+        </p>
+    </div>
+
+    <!-- INFO -->
+    <div class="footer-links">
+        <p>Projet personnel — Développé par Zidane Redjdal</p>
+        <p>Email : <a href="mailto:redjdalzidane02@gmail.com">redjdalzidane02@gmail.com</a></p>
+    </div>
+
+    <!-- COPYRIGHT -->
     <div class="footer-bottom">
-        &copy; {{ "now"|date("Y") }} Geode. Tous droits réservés.
+        © {{ "now"|date("Y") }} Geode — Tous droits réservés
     </div>
+
+</div>
+
 </footer>
