@@ -11,14 +11,8 @@ COPY . .
 ENV COMPOSER_ALLOW_SUPERUSER=1
 ENV APP_ENV=prod
 
-RUN composer install --no-dev --optimize-autoloader --no-scripts --no-plugins && \
-    composer dump-autoload --optimize
+RUN composer install --no-dev --optimize-autoloader --no-scripts
 RUN php bin/console assets:install public --env=prod --no-debug
-RUN composer require symfony/runtime --no-scripts --no-plugins
+RUN php bin/console importmap:install
 
 EXPOSE 8080
-
-COPY start.sh /app/start.sh
-RUN chmod +x /app/start.sh
-CMD ["/bin/bash", "/app/start.sh"]
-    
