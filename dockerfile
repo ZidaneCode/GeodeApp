@@ -13,8 +13,6 @@ ENV APP_ENV=prod
 
 RUN composer install --no-dev --optimize-autoloader --no-scripts --no-plugins
 
-RUN php bin/console cache:warmup --env=prod
-
 EXPOSE 8080
 
 CMD php bin/console doctrine:migrations:migrate --no-interaction --env=prod && \
