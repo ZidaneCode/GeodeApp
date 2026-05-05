@@ -1,0 +1,10 @@
+<h3 class="cv-title">Expériences professionnelles</h3>
+{% for exp in app.user.experiences %}
+    {% if exp.isVisibleInCV %}
+        <p>
+            <strong>{{ exp.title }}</strong><br>
+            {{ exp.company }} – {{ exp.startDate|date("Y") }} - {{ exp.endDate ? exp.endDate|date("Y") : "Aujourd’hui" }}<br>
+            {{ exp.description }}
+        </p>
+    {% endif %}
+{% endfor %}

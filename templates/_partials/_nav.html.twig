@@ -1,81 +1,205 @@
-<nav class="navbar navbar-expand-lg shadow-sm"
-     style="background: linear-gradient(90deg, #0a9396, #005f73);">
-    <div class="container-fluid">
-        <!-- Logo + Nom -->
-        <a class="navbar-brand d-flex align-items-center text-light fw-bold" href="{{ path('app_home') }}">
-            <img src="{{ asset('assets/uploads/pic_webapp/logo.png') }}" width="70" height="55"
-                 alt="Logo">
-        </a>
+<nav class="navbar navbar-expand-lg sticky-top">
+	<div
+		class="container-fluid px-3 px-lg-5">
 
-        <!-- Bouton menu mobile -->
-        <button class="navbar-toggler text-light" type="button" data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+		<!-- LOGO -->
+		<a class="navbar-brand d-flex align-items-center" href="{{ path('app_home') }}">
+			<div class="logo-wrapper">
+				<img src="{{ asset('assets/uploads/pic_webapp/logo.png') }}" alt="Logo" class="logo-img">
+				<span class="brand-text">Geode</span>
+			</div>
+		</a>
 
-        <!-- Contenu du menu -->
-        <div class="collapse navbar-collapse" id="mainNavbar">
+		<!-- TOGGLER MOBILE -->
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+			<span class="navbar-toggler-icon"></span>
+		</button>
 
-            {% if app.user %}
-                <!-- Section principale -->
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link text-light {% if app.request.get('_route') == 'app_home' %}fw-bold{% endif %}"
-                           href="{{ path('app_home') }}">
-                            <i class="bi bi-house-door-fill me-1"></i> Accueil
-                        </a>
-                    </li>
+		<div class="collapse navbar-collapse" id="mainNavbar">
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle text-light" href="#" id="sectionsDropdown"
-                           role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi bi-grid-fill me-1"></i> Mes sections
-                        </a>
-                        <ul class="dropdown-menu shadow-sm">
-                            <li><a class="dropdown-item" href="{{ path('app_cv') }}" target="_blank"><i class="bi bi-file-earmark-person me-2"></i>Mon CV</a></li>
-                            <li><a class="dropdown-item" href="{{ path('app_profil') }}"><i class="bi bi-person-lines-fill me-2"></i>Profil</a></li>
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-folder2-open me-2"></i>Mes projets</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear-fill me-2"></i>Paramètres</a></li>
-                        </ul>
-                    </li>
+			{% if app.user %}
+				<!-- MENU PRINCIPAL -->
+				<ul
+					class="navbar-nav mx-auto mb-2 mb-lg-0">
 
-                    <!-- Lien admin visible uniquement pour les admins -->
-                    {% if 'ROLE_ADMIN' in app.user.roles %}
-                        <li class="nav-item ms-2">
-                            <a href="{{ path('app_admin_users') }}" class="btn btn-sm btn-danger shadow-sm fw-bold">
-                                <i class="bi bi-shield-lock-fill me-1"></i> Admin
-                            </a>
-                        </li>
-                    {% endif %}
-                </ul>
-            {% endif %}
+					<!-- Accueil -->
+					<li class="nav-item">
+						<a class="nav-link {% if app.request.get('_route') == 'app_home' %}active{% endif %}" href="{{ path('app_home') }}">
+							<i class="bi bi-house-door"></i>
+							<span>Accueil</span>
+						</a>
+					</li>
 
-            <!-- Zone utilisateur -->
-            <div class="d-flex align-items-center gap-3">
-                {% if app.user %}
-                    <!-- Avatar + nom -->
-                    <div class="d-flex align-items-center">
-                        {% if app.user.photo %}
-                            <img src="{{ asset('assets/uploads/pic_profile/mini/' ~ app.user.photo) }}"
-                                 alt="Photo de profil"
-                                 class="rounded-circle me-2 border border-light"
-                                 style="width: 38px; height: 38px; object-fit: cover;">
-                        {% else %}
-                            <i class="bi bi-person-circle text-white fs-4 me-2"></i>
-                        {% endif %}
-                        <span class="text-light small">{{ app.user.firstName }} {{ app.user.lastName }}</span>
-                    </div>
+					<!-- CV -->
+					<li class="nav-item">
+						<a class="nav-link" href="{{ path('app_cv') }}" target="_blank">
+							<i class="bi bi-file-earmark-person"></i>
+							<span>CV</span>
+						</a>
+					</li>
 
-                    <!-- Déconnexion -->
-                    <a href="{{ path('app_logout') }}" class="btn btn-outline-light btn-sm ms-2">
-                        <i class="bi bi-box-arrow-right"></i>
-                    </a>
-                {% else %}
-                    <a href="{{ path('app_login') }}" class="btn btn-light btn-sm fw-bold">Connexion</a>
-                    <a href="{{ path('app_register') }}" class="btn btn-warning btn-sm fw-bold text-dark">S’inscrire</a>
-                {% endif %}
-            </div>
-        </div>
-    </div>
+					<!-- PARAMÈTRES -->
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+							<i class="bi bi-gear"></i>
+							<span>Paramètres</span>
+						</a>
+						<ul class="dropdown-menu">
+							<li>
+								<a class="dropdown-item" href="{{ path('app_profile') }}">
+									<i class="bi bi-person"></i>
+									Mon profil
+								</a>
+							</li>
+							<li>
+								<a class="dropdown-item" href="{{ path("update_passe") }}">
+									<i class="bi bi-key"></i>
+									Mot de passe
+								</a>
+							</li>
+							<li><hr class="dropdown-divider"></li>
+							<li>
+								<button class="dropdown-item" onclick="confirmTokenGeneration(); return false;">
+									<i class="bi bi-arrow-repeat"></i>
+									Générer un nouveau token
+								</button>
+							</li>
+							<li>
+								<button type="button" id="deleteAccountBtn" class="dropdown-item text-danger">
+									<i class="bi bi-trash"></i>
+									Supprimer mon compte
+								</button>
+							</li>
+						</ul>
+					</li>
+
+					<!-- ADMIN BADGE -->
+					{% if 'ROLE_ADMIN' in app.user.roles %}
+						<li class="nav-item">
+							<a class="nav-link admin-badge" href="{{ path('app_admin_users') }}">
+								<i class="bi bi-shield-lock"></i>
+								<span>Admin</span>
+							</a>
+						</li>
+					{% endif %}
+
+				</ul>
+			{% endif %}
+
+			<!-- ZONE UTILISATEUR -->
+			<div class="user-area">
+				{% if app.user %}
+					<div class="dropdown">
+						<button class="user-dropdown-trigger" data-bs-toggle="dropdown">
+							<div class="user-avatar">
+								{% if app.user.photo %}
+									<img src="{{ asset('assets/uploads/pic_profile/mini/' ~ app.user.photo) }}" alt="Avatar">
+								{% else %}
+									<i class="bi bi-person-fill"></i>
+								{% endif %}
+							</div>
+							<span class="user-name">{{ app.user.firstName }}</span>
+							<i class="bi bi-chevron-down dropdown-icon"></i>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end">
+							<li>
+								<a class="dropdown-item" href="{{ path('app_profile') }}">
+									<i class="bi bi-person"></i>
+									Mon profil
+								</a>
+							</li>
+							<li><hr class="dropdown-divider"></li>
+							<li>
+								<a class="dropdown-item text-danger" href="{{ path('app_logout') }}">
+									<i class="bi bi-box-arrow-right"></i>
+									Déconnexion
+								</a>
+							</li>
+						</ul>
+					</div>
+				{% else %}
+					<div class="auth-buttons">
+						<a href="{{ path('app_login') }}" class="btn-login">Connexion</a>
+						<a href="{{ path('app_register') }}" class="btn-register">Inscription</a>
+					</div>
+				{% endif %}
+			</div>
+
+		</div>
+	</div>
 </nav>
+
+<script>
+// Attendre que le DOM soit chargé
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // Suppression de compte
+    const deleteBtn = document.getElementById('deleteAccountBtn');
+    if (deleteBtn) {
+        deleteBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            let action = confirm("Voulez-vous télécharger vos données avant de supprimer votre compte ?\n✓ OK = Télécharger\n✗ Annuler = Supprimer directement");
+            
+            if (action) {
+                fetch("{{ path('app_export_user_json') }}")
+                    .then(response => response.blob())
+                    .then(blob => {
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = "mes_donnees_geode.json";
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        window.URL.revokeObjectURL(url);
+                        alert("✅ Téléchargement terminé. Vous pouvez maintenant supprimer votre compte.");
+                    })
+                    .catch(err => {
+                        console.error("Erreur :", err);
+                        alert("❌ Erreur lors du téléchargement. Veuillez réessayer.");
+                    });
+            } else {
+                let confirmDelete = confirm("⚠️ Voulez-vous vraiment supprimer votre compte ? Cette action est irréversible !");
+                if (confirmDelete) {
+                    window.location.href = "{{ path('delete_my_profil') }}";
+                }
+            }
+        });
+    }
+    
+    // Génération de token - Chercher le bouton manuellement
+    const allButtons = document.querySelectorAll('.dropdown-item');
+    let tokenBtn = null;
+    
+    for (let btn of allButtons) {
+        if (btn.textContent.includes('Générer') && btn.textContent.includes('token')) {
+            tokenBtn = btn;
+            break;
+        }
+    }
+    
+    if (tokenBtn) {
+        // Supprimer l'attribut onclick existant
+        tokenBtn.removeAttribute('onclick');
+        
+        // Ajouter un nouvel écouteur
+        tokenBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            let message = "⚠️ GÉNÉRATION D'UN NOUVEAU TOKEN ⚠️\n\n";
+            message += "Cette action va :\n";
+            message += "• Rendre INACCESSIBLES tous vos anciens CV\n";
+            message += "• Bloquer les recruteurs avec l'ancien lien\n";
+            message += "• Créer un nouveau lien pour vos futures candidatures\n\n";
+            message += "Voulez-vous vraiment continuer ?";
+            
+            if (confirm(message)) {
+                window.location.href = "{{ path('app_setting_generate_new_token') }}";
+            }
+        });
+    }
+});
+</script>

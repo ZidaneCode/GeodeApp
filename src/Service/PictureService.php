@@ -94,7 +94,7 @@ class PictureService
     }
     public function delete(string $fichier,?string $folder='',?int $width=250,?int $height=250)
     {
-        if ($fichier!=='default.webp') {
+        if ($fichier!=='default.png') {
             $seccess=false;
             $path=$this->params->get('image_directory'). $folder;
             $mini=$path.'/mini/'.$width.'x'.$height.'-'.$fichier;

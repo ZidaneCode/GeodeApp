@@ -27,7 +27,7 @@ final class UserController extends AbstractController
             $em->persist($user);
             $em->flush();
             $this->addFlash('success','vous informations sont mise a jour');
-            return $this->redirectToRoute('app_profil');
+            return $this->redirectToRoute('app_profile');
         }
         return $this->render('user/index.html.twig', [
             'userForm' => $userForm->createView(),

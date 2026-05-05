@@ -1,12 +1,12 @@
 <?php
 namespace App\Service;
 
-class AccessTokenGenerator
+class AccessTokenGeneratorService
 {
     private string $secret;
     private int $length;
 
-    public function __construct(string $secret, int $length = 15)
+    public function __construct(string $secret="zidanekkk", int $length = 15)
     {
         if (empty($secret)) {
             throw new \InvalidArgumentException('Token secret must be provided.');

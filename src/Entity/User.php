@@ -37,6 +37,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?string $password = null;
 
+    #[ORM\Column(length: 100, nullable: true)]
+    private ?string $resetPassword = null;
+
     #[ORM\Column(length: 255)]
     private ?string $lastName = null;
 
@@ -76,9 +79,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $way = null;
 
-    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
-    private ?\DateTimeImmutable $birthDaye = null;
-
     #[ORM\Column]
     private ?bool $isValide = false;
 
@@ -91,12 +91,43 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255)]
     private ?string $GeodeAccessToken = null;
 
+    /**
+     * @var Collection<int, Hobby>
+     */
+    #[ORM\OneToMany(targetEntity: Hobby::class, mappedBy: 'user', orphanRemoval: true)]
+    private Collection $hobbies;
+
+    #[ORM\Column(length: 3, nullable: true)]
+    private ?string $driverLicense = null;
+
+    /**
+     * @var Collection<int, Language>
+     */
+    #[ORM\OneToMany(targetEntity: Language::class, mappedBy: 'user', orphanRemoval: true)]
+    private Collection $languages;
+  
+
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $linkedIn = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $gitHub = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $bio = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $youtubeVideo = null;
+
     public function __construct()
     {
         $this->competences = new ArrayCollection();
         $this->experiences = new ArrayCollection();
         $this->projects = new ArrayCollection();
         $this->formations = new ArrayCollection();
+        $this->hobbies = new ArrayCollection();
+        $this->languages = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -159,6 +190,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setPassword(string $password): static
     {
         $this->password = $password;
+
+        return $this;
+    }
+    public function getResetPassword(): ?string
+    {
+        return $this->resetPassword;
+    }
+    public function setResetPassword(?string $resetPassword): self
+    {
+        $this->resetPassword = $resetPassword;
 
         return $this;
     }
@@ -342,19 +383,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
-
-    public function getBirthDaye(): ?\DateTimeImmutable
-    {
-        return $this->birthDaye;
-    }
-
-    public function setBirthDaye(?\DateTimeImmutable $birthDaye): static
-    {
-        $this->birthDaye = $birthDaye;
-
-        return $this;
-    }
-
     public function isValide(): ?bool
     {
         return $this->isValide;
@@ -405,6 +433,125 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setGeodeAccessToken(string $GeodeAccessToken): static
     {
         $this->GeodeAccessToken = $GeodeAccessToken;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Hobby>
+     */
+    public function getHobbies(): Collection
+    {
+        return $this->hobbies;
+    }
+
+    public function addHobby(Hobby $hobby): static
+    {
+        if (!$this->hobbies->contains($hobby)) {
+            $this->hobbies->add($hobby);
+            $hobby->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeHobby(Hobby $hobby): static
+    {
+        if ($this->hobbies->removeElement($hobby)) {
+            // set the owning side to null (unless already changed)
+            if ($hobby->getUser() === $this) {
+                $hobby->setUser(null);
+            }
+        }
+
+        return $this;
+    }
+
+    public function getDriverLicense(): ?string
+    {
+        return $this->driverLicense;
+    }
+
+    public function setDriverLicense(?string $driverLicense): static
+    {
+        $this->driverLicense = $driverLicense;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Language>
+     */
+    public function getLanguages(): Collection
+    {
+        return $this->languages;
+    }
+
+    public function addLanguage(Language $language): static
+    {
+        if (!$this->languages->contains($language)) {
+            $this->languages->add($language);
+            $language->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeLanguage(Language $language): static
+    {
+        if ($this->languages->removeElement($language)) {
+            // set the owning side to null (unless already changed)
+            if ($language->getUser() === $this) {
+                $language->setUser(null);
+            }
+        }
+
+        return $this;
+    }
+
+    public function getLinkedIn(): ?string
+    {
+        return $this->linkedIn;
+    }
+
+    public function setLinkedIn(?string $linkedIn): static
+    {
+        $this->linkedIn = $linkedIn;
+
+        return $this;
+    }
+
+    public function getGitHub(): ?string
+    {
+        return $this->gitHub;
+    }
+
+    public function setGitHub(?string $gitHub): static
+    {
+        $this->gitHub = $gitHub;
+
+        return $this;
+    }
+    public function getYoutubeVideo(): ?string
+    {
+        return $this->youtubeVideo;
+    }
+
+    public function setYoutubeVideo(?string $youtubeVideo): static
+    {
+        $this->youtubeVideo = $youtubeVideo;
+
+        return $this;
+    }
+
+    public function getBio(): ?string
+    {
+        return $this->bio;
+    }
+
+    public function setBio(?string $bio): static
+    {
+        $this->bio = $bio;
 
         return $this;
     }

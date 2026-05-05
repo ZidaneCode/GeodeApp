@@ -1,0 +1,214 @@
+<link rel="stylesheet" href="{{ asset('assets/css/cv/model6.css') }}">
+
+<div
+	class="cv-wrapper">
+
+	<!-- COLONNE GAUCHE -->
+	<aside
+		class="cv-left">
+
+		<!-- PHOTO -->
+		<div class="profile">
+			{% if user.photo %}
+				<img src="{{ asset('assets/uploads/pic_profile/mini/' ~ user.photo) }}">
+			{% else %}
+				<img src="{{ asset('assets/uploads/pic_profile/default.png') }}">
+			{% endif %}
+		</div>
+
+		<!-- CONTACT -->
+		<section>
+			<h3>Contact</h3>
+			<ul>
+				{% if user.email %}
+					<li>{{ user.email }}</li>
+				{% endif %}
+				{% if user.numbrePhone %}
+					<li>{{ user.numbrePhone }}</li>
+				{% endif %}
+				{% if user.city %}
+					<li>{{ user.city }}
+						{{ user.postalCode }}</li>
+				{% endif %}
+				{% if user.linkedin %}
+					<li>
+						<a href="{{ user.linkedin }}" target="_blank">{{ user.linkedin }}</a>
+					</li>
+				{% endif %}
+				{% if user.github %}
+					<li>
+						<a href="{{ user.github }}" target="_blank">{{ user.github }}</a>
+					</li>
+				{% endif %}
+			</ul>
+		</section>
+
+		<!-- LANGUES -->
+		<section>
+			<h3>Langues</h3>
+			<ul>
+				{% for lang in user.getLanguages %}
+					<li>{{ lang.name }}
+						—
+						{{ lang.level }}</li>
+				{% endfor %}
+			</ul>
+		</section>
+
+		<!-- FORMATIONS -->
+		{% set visibleFormations = user.formations|filter(f => f.isVisibleInCV) %}
+		{% if visibleFormations is not empty %}
+			<section>
+				<h3>Formations</h3>
+				<ul class="formations">
+					{% for f in visibleFormations|sort((a,b) => b.startDate <=> a.startDate) %}
+						<li>
+							<strong>{{ f.title }}</strong><br>
+							{{ f.institution }}<br>
+							<span class="dates">
+								{{ f.startDate|format_date(pattern="MMM yyyy", locale="fr") }}
+								—
+								{{ f.endDate ? f.endDate|format_date(pattern="MMM yyyy", locale="fr") : 'En cours' }}
+							</span>
+						</li>
+					{% endfor %}
+				</ul>
+			</section>
+		{% endif %}
+
+		<!-- LOISIRS -->
+		<section>
+			<h3>Centres d’intérêt</h3>
+			<ul>
+				{% for loisir in user.hobbies %}
+					<li>{{ loisir.title }}</li>
+				{% endfor %}
+			</ul>
+		</section>
+
+	</aside>
+
+	<!-- COLONNE DROITE -->
+	<main
+		class="cv-right">
+        <h1>{{ user.firstName }}
+				{{ user.lastName }}</h1>
+		<!-- BIO -->
+		{% if user.bio %}
+			<p class="intro">{{ user.bio }}</p>
+		{% endif %}
+
+		<!-- EXPERIENCES -->
+		{% set visibleExperiences = user.experiences|filter(e => e.isVisibleInCV) %}
+{% if visibleExperiences is not empty %}
+    <section>
+        <h2>Expériences Profissionelle</h2>
+
+        {% for e in visibleExperiences|sort((a,b) => b.startDate <=> a.startDate) %}
+            <div class="experience">
+
+                <!-- HEADER EXPERIENCE -->
+                <div class="exp-header">
+                    <strong>
+                        {{ e.title }}
+                        {% if e.contractType %}
+                            ({{ e.contractType }})
+                        {% endif %}
+                    </strong>
+                    <span class="dates">
+                        {{ e.startDate|format_date(pattern="MMM yyyy", locale="fr") }}
+                        —
+                        {{ e.endDate ? e.endDate|format_date(pattern="MMM yyyy", locale="fr") : 'En cours' }}
+                    </span>
+                </div>
+
+                <!-- ENTREPRISE -->
+                <div class="company">{{ e.company }}</div>
+
+                <!-- TÂCHES -->
+                {% if e.description %}
+                    <ul class="tasks">
+                        {% for task in e.description|split('\n') %}
+                            {% if task|trim is not empty %}
+                                <li>{{ task }}</li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <!-- TECHNOLOGIES -->
+                {% if e.technologies %}
+                    <div class="technologies">
+                        <strong>Technologies :</strong>
+                        {% for tech in e.technologies|split(',') %}
+                            {% set tech = tech|trim %}
+                            {% if tech %}
+                                <span class="technologies-tag">{{ tech }}</span>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+            </div>
+        {% endfor %}
+    </section>
+{% endif %}
+
+
+		{% set visibleProjects = user.projects|filter(p => p.isVisibleInCV) %}
+
+{% if visibleProjects is not empty %}
+    <section>
+        <h2>Projets</h2>
+
+        {% for p in visibleProjects|sort((a,b) => b.startedAt <=> a.startedAt) %}
+            <div class="item">
+                
+                <!-- TITRE + DATES -->
+                <div class="row-head">
+                    <strong>{{ p.title }}</strong>
+                    <span class="dates">
+                        {{ p.startedAt|format_date(pattern="MMM yyyy", locale="fr") }}
+                        —
+                        {% if p.endedAt %}
+                            {{ p.endedAt|format_date(pattern="MMM yyyy", locale="fr") }}
+                        {% else %}
+                            En cours
+                        {% endif %}
+                    </span>
+                </div>
+
+                <!-- DESCRIPTION -->
+                {% if p.description %}
+                    <ul>
+                        {% for line in p.description|split('\n') %}
+                            {% if line|trim is not empty %}
+                                <li>{{ line }}</li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <!-- TECHNOLOGIES -->
+                {% if p.technologies %}
+                    <div class="technologies">
+                        <strong>Technologies :</strong>
+                        {% for tech in p.technologies|split(',') %}
+                            {% set tech = tech|trim %}
+                            {% if tech %}
+                                <span class="technologies-tag">{{ tech }}</span>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+            </div>
+        {% endfor %}
+
+    </section>
+{% endif %}
+
+
+
+	</main>
+</div>

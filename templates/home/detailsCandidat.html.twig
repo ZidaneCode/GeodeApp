@@ -1,211 +1,503 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Profil Candidat{% endblock %}
+{% block title %}Profil de
+	{{ candidate.firstName }}
+	{{ candidate.lastName }}
+	| Geode
+{% endblock %}
+
+{% block stylesheets %}
+	{{ parent() }}
+	<link rel="stylesheet" href="{{ asset('assets/css/detailsCandidat.css') }}">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+{% endblock %}
 
 {% block body %}
+	<div
+		class="candidate-container">
 
-<style>
-    .dashboard-card {
-        transition: .3s ease;
-        cursor: pointer;
-        border-radius: 12px;
-    }
-    .dashboard-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    }
-    .dashboard-section {
-        display: none;
-        animation: fadeIn .4s ease;
-    }
-    .dashboard-section.active {
-        display: block;
-    }
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(10px); }
-        to   { opacity: 1; transform: translateY(0); }
-    }
-</style>
+		<!-- HEADER -->
+		<header class="candidate-header">
+			{% if candidate.photo %}
+				<img src="{{ asset('assets/uploads/pic_profile/mini/' ~ candidate.photo) }}" alt="Photo de {{ candidate.firstName }}" class="candidate-photo">
+			{% else %}
+				<div class="candidate-photo" style="background: linear-gradient(135deg, #667eea, #764ba2); display: flex; align-items: center; justify-content: center;">
+					<i class="fas fa-user fa-3x" style="color: white;"></i>
+				</div>
+			{% endif %}
 
-<div class="container mt-4">
+			<div class="candidate-info">
+				<h2>{{ candidate.firstName }}
+					{{ candidate.lastName }}</h2>
 
-    <!-- HEADER -->
-    <div class="d-flex align-items-center mb-4">
-        {% if candidate.photo %}
-            <img src="{{ asset('assets/uploads/pic_profile/mini/' ~ candidate.photo) }}"
-                 class="rounded-circle me-4 shadow"
-                 style="width: 90px; height: 90px; object-fit: cover;">
-        {% endif %}
+				<p>
+					<i class="fas fa-envelope"></i>
+					<span class="sensitive-info">
+						<span id="emailValue" class="sensitive-value hidden">{{ candidate.email }}</span>
+						<button class="toggle-eye" onclick="toggleSensitive('emailValue')">
+							<i class="fas fa-eye-slash"></i>
+						</button>
+					</span>
+				</p>
 
-        <div>
-            <h2 class="mb-1">{{ candidate.firstName }} {{ candidate.lastName }}</h2>
-            <p class="mb-0"><strong>Email :</strong> {{ candidate.email }}</p>
-            <p class="mb-0"><strong>Téléphone :</strong> {{ candidate.numbrePhone }}</p>
-            <p class="mb-0"><strong>Token :</strong> {{ candidate.geodeAccessToken }}</p>
-        </div>
-    </div>
+				<p>
+					<i class="fas fa-phone"></i>
+					<span class="sensitive-info">
+						<span id="phoneValue" class="sensitive-value hidden">{{ candidate.numbrePhone }}</span>
+						<button class="toggle-eye" onclick="toggleSensitive('phoneValue')">
+							<i class="fas fa-eye-slash"></i>
+						</button>
+					</span>
+				</p>
+			</div>
 
-    <!-- DASHBOARD CARDS -->
-    <div class="row g-4">
+			<a href="#" class="contact-link" onclick="showContactModal(event)">
+				<i class="fas fa-paper-plane"></i>
+				Contacter
+				{{ candidate.lastName|upper }}
+			</a>
+		</header>
 
-        <div class="col-md-4">
-            <div class="card dashboard-card p-4 text-center" data-target="skills">
-                <i class="bi bi-lightning-charge fs-1 text-primary"></i>
-                <h5 class="mt-2">Compétences</h5>
-            </div>
-        </div>
+		<!-- DASHBOARD -->
+		<div
+			class="candidate-dashboard">
 
-        <div class="col-md-4">
-            <div class="card dashboard-card p-4 text-center" data-target="experiences">
-                <i class="bi bi-briefcase fs-1 text-success"></i>
-                <h5 class="mt-2">Expériences détaillées</h5>
-            </div>
-        </div>
+			<!-- MENU LATÉRAL -->
+			<nav class="candidate-menu">
+				{% set sections = [
+                {'id': 'video', 'title': 'Vidéo', 'icon': 'fa-solid fa-video'},
+                {'id': 'skills', 'title': 'Compétences', 'icon': 'fa-solid fa-star'},
+                {'id': 'experiences', 'title': 'Expériences', 'icon': 'fa-solid fa-briefcase'},
+                {'id': 'formations', 'title': 'Formations', 'icon': 'fa-solid fa-graduation-cap'},
+                {'id': 'projects', 'title': 'Projets', 'icon': 'fa-solid fa-diagram-project'},
+                {'id': 'certificates', 'title': 'Certifications', 'icon': 'fa-solid fa-certificate'},
+                {'id': 'links', 'title': 'Liens', 'icon': 'fa-solid fa-link'},
+                {'id': 'hobbies', 'title': 'Loisirs', 'icon': 'fa-solid fa-heart'}
+            ] %}
 
-        <div class="col-md-4">
-            <div class="card dashboard-card p-4 text-center" data-target="formations">
-                <i class="bi bi-mortarboard fs-1 text-warning"></i>
-                <h5 class="mt-2">Formations</h5>
-            </div>
-        </div>
+				{% for s in sections %}
+					<button type="button" class="menu-item dashboard-card" data-target="{{ s.id }}">
+						<i class="{{ s.icon }}"></i>
+						{{ s.title }}
+					</button>
+				{% endfor %}
+			</nav>
 
-        <div class="col-md-4">
-            <div class="card dashboard-card p-4 text-center" data-target="projects">
-                <i class="bi bi-folder fs-1 text-info"></i>
-                <h5 class="mt-2">Projets réalisés</h5>
-            </div>
-        </div>
+			<!-- CONTENU PRINCIPAL -->
+			<section
+				class="candidate-content">
 
-        <!-- AUTRES SECTIONS (VIDES AVEC #) -->
+				<!-- VIDEO -->
+				<div id="video" class="dashboard-section active">
+					<h3>
+						<i class="fas fa-video"></i>
+						Vidéo de présentation</h3>
+					{% if candidate.youtubeVideo %}
+						{% set youtubeUrl = candidate.youtubeVideo %}
+						{% if 'youtube.com' in youtubeUrl or 'youtu.be' in youtubeUrl %}
+							{% if 'youtu.be' in youtubeUrl %}
+								{% set videoId = youtubeUrl|split('/')|last %}
+							{% else %}
+								{% set urlParts = youtubeUrl|split('v=') %}
+								{% set videoId = urlParts[1]|split('&')|first %}
+							{% endif %}
+							<div class="video-container">
+								<iframe src="https://www.youtube.com/embed/{{ videoId }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+							</div>
+						{% else %}
+							<div class="video-container">
+								<video width="100%" controls>
+									<source src="{{ candidate.youtubeVideo }}" type="video/mp4">
+									Votre navigateur ne supporte pas la lecture vidéo.
+								</video>
+							</div>
+						{% endif %}
+					{% else %}
+						<div class="empty-message">
+							<i class="fas fa-video-slash"></i>
+							<p>Aucune vidéo de présentation disponible</p>
+						</div>
+					{% endif %}
+				</div>
 
-        <div class="col-md-4">
-            <div class="card dashboard-card p-4 text-center" data-target="certificates">
-                <i class="bi bi-patch-check fs-1 text-secondary"></i>
-                <h5 class="mt-2">Certifications</h5>
-            </div>
-        </div>
+				<!-- COMPÉTENCES -->
+				<div id="skills" class="dashboard-section">
+					<h3>
+						<i class="fas fa-star"></i>
+						Compétences
+					</h3>
 
-        <div class="col-md-4">
-            <div class="card dashboard-card p-4 text-center" data-target="links">
-                <i class="bi bi-link-45deg fs-1 text-dark"></i>
-                <h5 class="mt-2">Liens</h5>
-            </div>
-        </div>
+					{% set competencesByCategory = {} %}
+					{% for c in candidate.competences %}
+						{% if c.isPublic %}
+							{% set cat = c.category|default('Autres') %}
+							{% set competencesByCategory = competencesByCategory|merge({ (cat): competencesByCategory[cat]|default([])|merge([c]) }) %}
+						{% endif %}
+					{% endfor %}
 
-        <div class="col-md-4">
-            <div class="card dashboard-card p-4 text-center" data-target="hobbies">
-                <i class="bi bi-emoji-smile fs-1 text-danger"></i>
-                <h5 class="mt-2">Loisirs</h5>
-            </div>
-        </div>
+					{% if competencesByCategory is empty %}
+						<div class="empty-message">
+							<i class="fas fa-star-of-life"></i>
+							<p>Aucune compétence renseignée</p>
+						</div>
+					{% else %}
+						<div class="skills-grid">
+							{% for category, skills in competencesByCategory %}
+								<div class="skill-category">
+									<h4>
+										<i class="fas fa-tag"></i>
+										{{ category }}
+									</h4>
+									<ul class="skill-list">
+										{% for skill in skills %}
+											<li>
+												<span class="skill-name">{{ skill.name }}</span>
+												<div style="display: flex; align-items: center; gap: 0.5rem;">
+													{% set colorMap = {1: '#e74c3c', 2: '#f39c12', 3: '#f39c12', 4: '#2ecc71', 5: '#27ae60'} %}
+													{% set starColor = colorMap[skill.level] ?? '#f5a623' %}
+													<div class="star-rating">
+														{% for i in 1..5 %}
+															<i class="fas fa-star" style="color: {{ i <= skill.level ? starColor : '#ddd' }};"></i>
+														{% endfor %}
+													</div>
+													<span class="skill-level">{{ skill.level|default('Non défini') }}</span>
+												</div>
+											</li>
+										{% endfor %}
+									</ul>
+								</div>
+							{% endfor %}
+						</div>
+					{% endif %}
+				</div>
 
-        <div class="col-md-4">
-            <div class="card dashboard-card p-4 text-center" data-target="video">
-                <i class="bi bi-camera-video fs-1 text-purple"></i>
-                <h5 class="mt-2">Vidéo Présentation</h5>
-            </div>
-        </div>
+				<!-- EXPÉRIENCES -->
+				<div id="experiences" class="dashboard-section">
+					<h3>
+						<i class="fas fa-briefcase"></i>
+						Expériences professionnelles</h3>
 
-    </div>
+					{% set hasExperiences = false %}
+					{% for exp in candidate.experiences %}
+						{% if exp.isPublic %}
+							{% set hasExperiences = true %}
+							<article class="section-card">
+								<div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap;">
+									<div>
+										<strong>{{ exp.title }}</strong>
+										—
+										{{ exp.company }}
+									</div>
+									<span class="skill-level" style="background: #667eea;">
+										<i class="fas fa-calendar-alt"></i>
+										{{ exp.startDate|date('m/Y') }}
+										-
+										{% if exp.endDate %}
+											{{ exp.endDate|date('m/Y') }}
+										{% else %}
+											En cours
+										{% endif %}
+									</span>
+								</div>
+								{% if exp.location %}
+									<p style="margin-top: 0.5rem; color: #718096;">
+										<i class="fas fa-map-marker-alt"></i>
+										{{ exp.location }}
+									</p>
+								{% endif %}
 
-    <hr class="my-4">
+								{% if exp.description %}
+									<p style="margin-top: 0.75rem;">{{ exp.description }}</p>
+								{% endif %}
+								{% if exp.technologies %}
+									<div style="margin: 0.5rem 0;">
+										<i class="fas fa-code"></i>
+										<strong>Technologies :</strong>
+										<div class="tech-list">
+											{% for tech in exp.technologies|split(',') %}
+												<span class="tech-badge">{{ tech|trim }}</span>
+											{% endfor %}
+										</div>
+									</div>
+								{% endif %}
+							</article>
+						{% endif %}
+					{% endfor %}
 
-    <!-- CONTENT SECTIONS -->
+					{% if not hasExperiences %}
+						<div class="empty-message">
+							<i class="fas fa-briefcase"></i>
+							<p>Aucune expérience renseignée</p>
+						</div>
+					{% endif %}
+				</div>
 
-    <!-- COMPÉTENCES -->
-    <div id="skills" class="dashboard-section">
-        <h3>Compétences</h3>
-        <ul>
-            {% for c in candidate.competences %}
-                {% if c.isPublic %}
-                    <li>{{ c.name }} ({{ c.level }}/5)</li>
-                {% endif %}
-                
-            {% endfor %}
-        </ul>
-    </div>
+				<!-- FORMATIONS -->
+				<div id="formations" class="dashboard-section">
+					<h3>
+						<i class="fas fa-graduation-cap"></i>
+						Formations</h3>
 
-    <!-- EXPÉRIENCES -->
-    <div id="experiences" class="dashboard-section">
-        <h3>Expériences détaillées</h3>
-        {% for exp in candidate.experiences %}
-            {% if exp.isPublic %}
-                <div class="mb-3">
-                <strong>{{ exp.title }}</strong> — {{ exp.company }}<br>
-                {{ exp.startDate|date('m/Y') }} -
-                {% if exp.endDate %}{{ exp.endDate|date('m/Y') }}{% else %}En cours{% endif %}<br>
-                {% if exp.contractType %}<i>Type : {{ exp.contractType }}</i>{% endif %}
-                <p>{{ exp.description }}</p>
-            </div>
-            {% endif %}
-            
-        {% endfor %}
-    </div>
+					{% set hasFormations = false %}
+					{% for f in candidate.formations %}
+						{% if f.isPublic %}
+							{% set hasFormations = true %}
+							<article class="section-card">
+								<div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap;">
+									<div>
+										<strong>{{ f.title }}</strong>
+										—
+										{{ f.institution }}
+									</div>
+									<span class="skill-level" style="background: #667eea;">
+										<i class="fas fa-calendar-alt"></i>
+										{{ f.startDate|date('m/Y') }}
+										-
+										{% if f.endDate %}
+											{{ f.endDate|date('m/Y') }}
+										{% else %}
+											En cours
+										{% endif %}
+									</span>
+								</div>
+								{% if f.field %}
+									<p style="margin-top: 0.5rem;">
+										<i class="fas fa-tag"></i>
+										<strong>Domaine :</strong>
+										{{ f.field }}
+									</p>
+								{% endif %}
+								{% if f.degree %}
+									<p>
+										<i class="fas fa-award"></i>
+										<strong>Diplôme :</strong>
+										{{ f.degree }}
+									</p>
+								{% endif %}
+								{% if f.description %}
+									<p style="margin-top: 0.75rem;">{{ f.description }}</p>
+								{% endif %}
+							</article>
+						{% endif %}
+					{% endfor %}
 
-    <!-- FORMATIONS -->
-    <div id="formations" class="dashboard-section">
-        <h3>Formations</h3>
-        {% for f in candidate.formations %}
-           {% if f.isPublic %}
-            <p><strong>{{ f.title }}</strong> — {{ f.institution }}</p>
-           {% endif %}
-           
-        {% endfor %}
-    </div>
+					{% if not hasFormations %}
+						<div class="empty-message">
+							<i class="fas fa-graduation-cap"></i>
+							<p>Aucune formation renseignée</p>
+						</div>
+					{% endif %}
+				</div>
 
-    <!-- PROJETS -->
-    <div id="projects" class="dashboard-section">
-        <h3>Projets réalisés</h3>
-        {% for p in candidate.projects %}
-            {% if p.isPublic %}
-            <div class="mb-3">
-                <strong>{{ p.title }}</strong><br>
-                {% if p.demoLink %}
-                    <a href="#" target="_blank">Voir le projet</a><br>
-                {% endif %}
-                <p>{{ p.description }}</p>
-            </div>{% endif %}
-            
-        {% endfor %}
-    </div>
+				<!-- PROJETS -->
+				<div id="projects" class="dashboard-section">
+					<h3>
+						<i class="fas fa-diagram-project"></i>
+						Projets</h3>
 
-    <!-- CERTIFICATIONS (VIDE) -->
-    <div id="certificates" class="dashboard-section">
-        <h3>Certifications</h3>
-        <p>Aucune information.</p>
-    </div>
+					{% set hasProjects = false %}
+					<div class="projects-grid">
+						{% for p in candidate.projects %}
+							{% if p.isPublic %}
+								{% set hasProjects = true %}
+								<div class="project-card">
+									<div class="project-title">{{ p.title }}</div>
+									{% if p.role %}
+										<p style="color: #718096; font-size: 0.85rem;">
+											<i class="fas fa-user-tag"></i>
+											{{ p.role }}
+										</p>
+									{% endif %}
+									{% if p.description %}
+										<p style="margin: 0.5rem 0;">{{ p.description|slice(0, 100) }}
+											{% if p.description|length > 100 %}...
+											{% endif %}
+										</p>
+									{% endif %}
+									
+							
+                                    {% if p.technologies %}
+									<div style="margin: 0.5rem 0;">
+										<i class="fas fa-code"></i>
+										<strong>Technologies :</strong>
+										<div class="tech-list">
+											{% for tech in p.technologies|split(',') %}
+												<span class="tech-badge">{{ tech|trim }}</span>
+											{% endfor %}
+										</div>
+									</div>
+								{% endif %}
 
-    <!-- LIENS (VIDE) -->
-    <div id="links" class="dashboard-section">
-        <h3>Liens</h3>
-        <p><a href="#">Aucun lien disponible</a></p>
-    </div>
+									<div style="display: flex; gap: 1rem; margin-top: 0.75rem; flex-wrap: wrap;">
+										{% if p.demoLink %}
+											<a href="{{ p.demoLink }}" target="_blank" class="project-link">
+												<i class="fas fa-external-link-alt"></i>
+												Voir la démo
+											</a>
+										{% endif %}
+										{% if p.gitHubLink %}
+											<a href="{{ p.gitHubLink }}" target="_blank" class="project-link">
+												<i class="fab fa-github"></i>
+												GitHub
+											</a>
+										{% endif %}
+									</div>
+								</div>
+							{% endif %}
+						{% endfor %}
+					</div>
 
-    <!-- LOISIRS (VIDE) -->
-    <div id="hobbies" class="dashboard-section">
-        <h3>Loisirs</h3>
-        <p>Aucune information.</p>
-    </div>
+					{% if not hasProjects %}
+						<div class="empty-message">
+							<i class="fas fa-folder-open"></i>
+							<p>Aucun projet renseigné</p>
+						</div>
+					{% endif %}
+				</div>
 
-    <!-- VIDÉO (VIDE) -->
-    <div id="video" class="dashboard-section">
-        <h3>Vidéo présentation</h3>
-        <a href="#" class="btn btn-outline-primary">Aucune vidéo disponible</a>
-    </div>
+				<!-- CERTIFICATIONS -->
+				<div id="certificates" class="dashboard-section">
+					<h3>
+						<i class="fas fa-certificate"></i>
+						Certifications</h3>
+					<div class="empty-message">
+						<i class="fas fa-certificate"></i>
+						<p>Aucune certification pour le moment</p>
+					</div>
+				</div>
 
-</div>
+				<!-- LIENS -->
+				<div id="links" class="dashboard-section">
+					<h3>
+						<i class="fas fa-link"></i>
+						Liens & Réseaux</h3>
+					<div class="social-links">
+						<a href="#" class="social-link">
+							<i class="fab fa-linkedin-in"></i>
+							LinkedIn
+						</a>
+						<a href="#" class="social-link">
+							<i class="fab fa-github"></i>
+							GitHub
+						</a>
 
-<!-- JS pour afficher les sections -->
-<script>
-    document.querySelectorAll(".dashboard-card").forEach(card => {
-        card.addEventListener("click", () => {
-            document.querySelectorAll(".dashboard-section").forEach(s => s.classList.remove("active"));
-            const section = document.getElementById(card.dataset.target);
-            if (section) section.classList.add("active");
+					</div>
+				</div>
 
-            window.scrollTo({top: section.offsetTop - 50, behavior: "smooth"});
-        });
-    });
-</script>
+				<!-- LOISIRS -->
+				<div id="hobbies" class="dashboard-section">
+					<h3>
+						<i class="fas fa-heart"></i>
+						Centres d'intérêt</h3>
+					<div class="hobbies-grid">
+						{% set hobbiesList = candidate.hobbies %}
+						{% for h in candidate.hobbies %}
+							{% if h.isPublic %}
+								<span class="hobby-tag">{{ h.title }}</span>
+							{% endif %}
+						{% endfor %}
 
+						{% if hobbiesList is empty %}
+							<div class="empty-message">
+								<i class="fas fa-heart-broken"></i>
+								<p>Aucun centre d'intérêt renseigné</p>
+							</div>
+						{% endif %}
+					</div>
+				</div>
+
+			</section>
+		</div>
+	</div>
+
+	<!-- MODAL DE CONTACT -->
+	<div id="contactModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+		<div style="background: white; border-radius: 1.5rem; padding: 2rem; max-width: 500px; width: 90%; margin: 2rem;">
+			<h3 style="margin-bottom: 1rem;">Contacter
+				{{ candidate.firstName }}</h3>
+			<form id="contactForm">
+				<div style="margin-bottom: 1rem;">
+					<label style="display: block; margin-bottom: 0.5rem;">Votre email</label>
+					<input type="email" id="contactEmail" style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 0.75rem;" required>
+				</div>
+				<div style="margin-bottom: 1rem;">
+					<label style="display: block; margin-bottom: 0.5rem;">Message</label>
+					<textarea id="contactMessage" rows="4" style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 0.75rem;" required></textarea>
+				</div>
+				<div style="display: flex; gap: 1rem;">
+					<button type="submit" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 2rem; cursor: pointer;">Envoyer</button>
+					<button type="button" onclick="closeModal()" style="background: #e2e8f0; border: none; padding: 0.75rem 1.5rem; border-radius: 2rem; cursor: pointer;">Annuler</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<script>
+		// Navigation entre les sections
+document.querySelectorAll(".dashboard-card").forEach(btn => {
+btn.addEventListener("click", () => {
+document.querySelectorAll(".dashboard-section").forEach(s => {
+s.classList.remove("active");
+});
+const target = document.getElementById(btn.dataset.target);
+if (target) {
+target.classList.add("active");
+}
+document.querySelectorAll(".dashboard-card").forEach(b => {
+b.classList.remove("active");
+});
+btn.classList.add("active");
+});
+});
+
+// Toggle pour afficher/masquer les informations sensibles
+function toggleSensitive(elementId) {
+const element = document.getElementById(elementId);
+const btn = element.parentElement.querySelector('.toggle-eye i');
+
+if (element.classList.contains('hidden')) {
+element.classList.remove('hidden');
+btn.classList.remove('fa-eye-slash');
+btn.classList.add('fa-eye');
+} else {
+element.classList.add('hidden');
+btn.classList.remove('fa-eye');
+btn.classList.add('fa-eye-slash');
+}
+}
+
+// Modal de contact
+function showContactModal(event) {
+event.preventDefault();
+document.getElementById('contactModal').style.display = 'flex';
+}
+
+function closeModal() {
+document.getElementById('contactModal').style.display = 'none';
+}
+
+// Fermer la modal en cliquant en dehors
+window.onclick = function (event) {
+const modal = document.getElementById('contactModal');
+if (event.target === modal) {
+modal.style.display = 'none';
+}
+}
+
+// Gestion du formulaire de contact
+document.getElementById('contactForm') ?. addEventListener('submit', function (e) {
+e.preventDefault();
+const email = document.getElementById('contactEmail').value;
+const message = document.getElementById('contactMessage').value;
+
+// Ici vous pouvez ajouter l'envoi AJAX vers votre backend
+alert('Message envoyé à    {{ candidate.email }}!\n\nNous vous contacterons rapidement.');
+closeModal();
+this.reset();
+});
+
+// Activer la première section par défaut
+document.querySelector('.dashboard-card.active') ?. classList.remove('active');
+document.querySelector('.dashboard-card') ?. classList.add('active');
+	</script>
 {% endblock %}

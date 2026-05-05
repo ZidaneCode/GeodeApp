@@ -1,0 +1,8 @@
+<h3 class="cv-title">Compétences</h3>
+<ul>
+{% for comp in app.user.competences %}
+    {% if comp.isVisibleInCV %}
+        <li>{{ comp.name }} – Niveau : {{ comp.level }}/5</li>
+    {% endif %}
+{% endfor %}
+</ul>

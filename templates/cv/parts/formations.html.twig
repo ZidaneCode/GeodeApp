@@ -1,0 +1,9 @@
+<h3 class="cv-title">Formations</h3>
+{% for f in app.user.formations %}
+    {% if f.isVisibleInCV %}
+        <p>
+            <strong>{{ f.title }}</strong><br>
+            {{ f.institution }} – {{ f.startDate | date("year") }}-{{ f.endDate | date("year")}}
+        </p>
+    {% endif %}
+{% endfor %}

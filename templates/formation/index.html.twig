@@ -1,40 +1,42 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Ajouter une formation | Geode{% endblock %}
+{% block title %}Ajouter une formation | Geode
+{% endblock %}
 
 {% block body %}
 <div class="container mt-5 mb-5">
 
-    {% if app.user %}
-        {% if formation is not empty %}
-             <h2 class="mb-4">Modifier Ma formation</h2>
-        {% else %}
-             <h2 class="mb-4">Ajouter une formation</h2>
-        {% endif %}
-       
+	{% if app.user %}
+		{% if formation is not empty %}
+			<h2 class="mb-4">Modifier Ma formation</h2>
+		{% else %}
+			<h2 class="mb-4">Ajouter une formation</h2>
+		{% endif %}
 
-        <div class="card shadow-sm border-0 p-4">
-            {{ form_start(formationForm) }}
 
-            <div class="row g-3">
+		<div class="card shadow-sm border-0 p-4">
+			{{ form_start(formationForm) }}
 
-                <div class="col-md-6">
-                    {{ form_row(formationForm.title, {'label': 'Titre de la formation'}) }}
-                </div>
+			<div class="row g-3">
 
-                <div class="col-md-6">
-                    {{ form_row(formationForm.institution, {'label': 'Établissement'}) }}
-                </div>
+				<div class="col-md-6">
+					{{ form_row(formationForm.title, {'label': 'Titre de la formation'}) }}
+				</div>
 
-                <div class="col-md-6">
-                    {{ form_row(formationForm.field, {'label': 'Domaine d\'étude'}) }}
+				<div class="col-md-6">
+					{{ form_row(formationForm.institution, {'label': 'Établissement'}) }}
+				</div>
+
+				<div class="col-md-6">
+					{{ form_row(formationForm.field, {'label': 'Domaine d\'étude'}) }}
                 </div>
 
                 <div class="col-md-3">
-                    {{ form_row(formationForm.startDate, {
-                        'label': 'Date de début',
-                        'attr': {'type': 'date'}
+                   {{ form_row(formationForm.startDate, {
+                            'label': 'Date de début',
+                            'attr': {'type': 'date'}
                     }) }}
+                    
                 </div>
 
                 <div class="col-md-3">
@@ -43,7 +45,7 @@
                         'attr': {'type': 'date'}
                     }) }}
                 </div>
-
+                
                 <div class="col-md-6 d-flex align-items-center mt-2">
                     {{ form_row(formationForm.isCurrent, {'label': 'Formation en cours'}) }}
                 </div>

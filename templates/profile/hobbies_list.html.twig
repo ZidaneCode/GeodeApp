@@ -1,0 +1,99 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes Centres d'intérêt | Geode{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('assets/css/profile-cards.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="container mt-4 mb-5">
+    
+    <!-- En-tête -->
+    <div class="list-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+               <a href="{{ path('app_profile') }}" class="btn btn-outline-secondary mb-3">
+                    <i class="bi bi-arrow-left"></i> Retour au profil
+                </a>
+                <h2>
+                    <i class="bi bi-heart-fill text-danger"></i> 
+                    Mes Centres d'intérêt
+                </h2>
+                <p class="text-muted">Partagez vos passions et loisirs</p>
+            </div>
+            <a href="{{ path('app_hobby_add') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-plus-circle"></i> Nouveau centre d'intérêt
+            </a>
+        </div>
+    </div>
+    
+    <!-- Cartes des hobbies -->
+    {% if hobbies is not empty %}
+        <div class="detailed-cards-container">
+            {% for hobby in hobbies %}
+                <div class="detailed-card">
+                    <div class="detailed-card-header" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333;">
+                        <h4>
+                            <i class="bi bi-heart"></i> 
+                            {{ hobby.title }}
+                        </h4>
+                        <span class="card-badge" style="background: rgba(0,0,0,0.1); color: #333;">
+                            {% if hobby.isPublic %}
+                                <i class="bi bi-globe2"></i> Public
+                            {% else %}
+                                <i class="bi bi-lock"></i> Privé
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="detailed-card-content">
+                        <div>
+                            {% if hobby.description %}
+                                <p>{{ hobby.description|nl2br }}</p>
+                            {% endif %}
+                            
+                            <div class="mt-2">
+                                <span class="status-badge {% if hobby.isVisibleInCV %}cv-visible{% else %}cv-hidden{% endif %}">
+                                    <i class="bi bi-file-text"></i> 
+                                    {% if hobby.isVisibleInCV %}Visible dans le CV{% else %}Non visible dans le CV{% endif %}
+                                </span>
+                            </div>
+                            
+                            <div class="card-actions">
+                                <a href="{{ path('app_hobby_update', {'id': hobby.id}) }}" 
+                                   class="btn btn-outline-primary btn-icon">
+                                    <i class="bi bi-pencil-square"></i> Modifier
+                                </a>
+                                <a href="{{ path('app_hobby_delete', {'id': hobby.id}) }}" 
+                                   class="btn btn-outline-danger btn-icon"
+                                   onclick="return confirm('Supprimer ce centre d\'intérêt ?');">
+                                    <i class="bi bi-trash"></i> Supprimer
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-indicator">
+                        <i class="bi bi-chevron-down"></i>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center py-5">
+            <i class="bi bi-info-circle fs-1"></i>
+            <h4 class="mt-2">Aucun centre d'intérêt</h4>
+            <p>Vous n'avez encore ajouté aucun centre d'intérêt.</p>
+            <a href="{{ path('app_hobby_add') }}" class="btn btn-primary mt-2">
+                <i class="bi bi-plus-circle"></i> Ajouter un centre d'intérêt
+            </a>
+        </div>
+    {% endif %}
+    
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('assets/js/profile-cards.js') }}"></script>
+{% endblock %}

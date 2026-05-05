@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,8 +18,15 @@ class CvController extends AbstractController
         }
 
         // On rend une version spéciale du CV sans layout global
-        return $this->render('cv/cv.html.twig', [
+        return $this->render('cv/choose_model.html.twig', [
             'user' => $user,
+        ]);
+    }
+    #[Route('/cv/models/model{num}', name: 'cv_model_html')]
+    public function modelHtml(int $num): Response
+    {
+        return $this->render("cv/models/model$num.html.twig", [
+            'user' => $this->getUser(),
         ]);
     }
 }

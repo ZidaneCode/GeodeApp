@@ -31,7 +31,7 @@ final class CompetenceController extends AbstractController
             $entityManager->persist($competence);
             $entityManager->flush();
             $this->addFlash('success', 'La compétence "' . $competence->getName() . '" a été ajoutée avec succès !');
-            return $this->redirectToRoute('app_profil');
+            return $this->redirectToRoute('app_profile');
         }
         return $this->render('competence/index.html.twig', [
             'competenceForm' => $competenceForm->createView(),
@@ -51,7 +51,7 @@ final class CompetenceController extends AbstractController
         // Vérifier que la compétance existe et appartient à l'utilisateur
         if (!$competence || $competence->getOwner() !== $user) {
             $this->addFlash('danger', 'Compétence introuvable ou accès interdit.');
-            return $this->redirectToRoute('app_profil'); // redirection vers profil
+            return $this->redirectToRoute('app_competences_list'); // redirection vers profil
         }
 
         $competenceForm = $this->createForm(CompetenceFormType::class, $competence);
@@ -60,7 +60,7 @@ final class CompetenceController extends AbstractController
             $entityManager->persist($competence);
             $entityManager->flush();
             $this->addFlash('success', 'La compétence "' . $competence->getName() . '" a été mise à jour avec succès !');
-            return $this->redirectToRoute('app_profil');
+            return $this->redirectToRoute('app_competences_list');
         }
         return $this->render('competence/update.html.twig', [
             'competenceForm' => $competenceForm->createView(),
@@ -82,7 +82,7 @@ final class CompetenceController extends AbstractController
         // Vérifier que la compétance existe et appartient à l'utilisateur
         if (!$competence || $competence->getOwner() !== $user) {
             $this->addFlash('danger', 'Compétence introuvable ou accès interdit.');
-            return $this->redirectToRoute('app_profil'); // redirection vers profil
+            return $this->redirectToRoute('app_competences_list'); // redirection vers profil
         }
 
         $entityManager->remove($competence);
@@ -90,6 +90,6 @@ final class CompetenceController extends AbstractController
 
         
         $this->addFlash('warning', 'La compétence "' . $competence->getName() . '" a été supprimée avec succès !');
-            return $this->redirectToRoute('app_profil');
+            return $this->redirectToRoute('app_competences_list');
     }
 }

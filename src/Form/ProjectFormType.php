@@ -12,6 +12,9 @@ use Symfony\Component\Form\Extension\Core\Type\DateType as TypeDateType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\UrlType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormError;
+use Symfony\Component\Form\FormEvent;
+use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ProjectFormType extends AbstractType
@@ -67,6 +70,27 @@ class ProjectFormType extends AbstractType
                 'required' => false,
             ])
             ;
+            $builder->addEventListener(FormEvents::POST_SUBMIT, function (FormEvent $event) {
+                $form = $event->getForm();
+                $data = $event->getData();
+            
+                $startedAt = $data->getStartedAt();
+                $endedAt   = $data->getEndedAt();
+                $today     = new \DateTimeImmutable('today');
+            
+                // Vérification 1 : StartedAt doit être ≤ aujourd'hui
+                if ($startedAt && $startedAt > $today) {
+                    $form->get('startedAt')->addError(
+                        new FormError('La date de début ne peut pas être dans le futur.')
+                    );
+                }
+            
+                if ($startedAt && $endedAt && $startedAt >= $endedAt) {
+                    $form->get('startedAt')->addError(
+                        new FormError('La date de début doit être antérieure à la date de fin.')
+                    );
+                }
+            });
     }
 
     public function configureOptions(OptionsResolver $resolver): void

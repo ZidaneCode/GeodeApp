@@ -16,6 +16,9 @@
                 <p>
                     <strong>Email :</strong> {{ app.user.email }}
                 </p>
+                <p>
+                    <strong>Vidéo :</strong> {{ app.user.youtubeVideo }}
+                </p>
             </div>
 
             <div class="col-md-6">
@@ -29,8 +32,7 @@
                     <strong>Code postal :</strong> {{ app.user.postalCode ?? 'Non renseigné' }}
                 </p>
                 <p>
-                    <strong>Date de naissance :</strong>
-                    {{ app.user.birthDaye ? app.user.birthDaye|date('d/m/Y') : 'Non renseignée' }}
+                    <strong>Permis de conduire :</strong> {{ app.user.driverLicense ?? 'Non renseigné' }}
                 </p>
             </div>
         </div>

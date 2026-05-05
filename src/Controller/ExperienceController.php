@@ -5,8 +5,6 @@ namespace App\Controller;
 use App\Entity\Experience;
 use App\Form\ExperienceFormType;
 use App\Repository\ExperienceRepository;
-use App\Service\MultiService;
-use App\Service\PictureService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -35,6 +33,15 @@ final class ExperienceController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $startDate = $form->get('startDate')->getData();
+            $endDate   = $form->get('endDate')->getData();
+             if ($endDate === null || $endDate === '') {
+                // Cocher la case "En cours"
+                $experience->setIsCurrent(true);
+            } elseif ( $startDate >= $endDate) {
+                $this->addFlash('error', 'La date de début doit être inférieure à la date de fin.');
+                return $this->redirectToRoute('app_experiences_list');
+            }
             $experience->setOwner($user);
             $em->persist($experience);
             $em->flush();
@@ -42,7 +49,7 @@ final class ExperienceController extends AbstractController
             $this->addFlash('success', 'L\'expérience "' . $experience->getTitle() . '" chez ' . $experience->getCompany() . ' a été ajoutée avec succès !');
 
             // Redirige pour éviter le double submit
-            return $this->redirectToRoute('app_profil');
+            return $this->redirectToRoute('app_experiences_list');
         }
 
         return $this->render('experience/index.html.twig', [
@@ -63,7 +70,7 @@ final class ExperienceController extends AbstractController
         // Vérifier que l'expérience existe et appartient à l'utilisateur
         if (!$experience || $experience->getOwner() !== $user) {
             $this->addFlash('danger', 'Expérience introuvable ou accès interdit.');
-            return $this->redirectToRoute('app_profil'); // redirection vers profil
+            return $this->redirectToRoute('app_experiences_list'); // redirection vers profil
         }
 
         // Créer le formulaire en liant l'objet existant
@@ -77,7 +84,7 @@ final class ExperienceController extends AbstractController
             $this->addFlash('success', 'L\'expérience "' . $experience->getTitle() . '" chez "' . $experience->getCompany() . '" a été mise à jour avec succès !');
 
 
-            return $this->redirectToRoute('app_profil'); // ou la page de liste d'expériences
+            return $this->redirectToRoute('e'); // ou la page de liste d'expériences
         }
 
         return $this->render('experience/update.html.twig', [
@@ -100,14 +107,14 @@ final class ExperienceController extends AbstractController
         if (!$experience || $experience->getOwner()!==$user) {
             
             $this->addFlash('danger', 'Expérience introuvable ou accès interdit.');
-            return $this->redirectToRoute('app_profil'); 
+            return $this->redirectToRoute('app_experiences_list'); 
         }
 
         $entityManager->remove($experience);
         $entityManager->flush();
         $this->addFlash('warning', 'L\'expérience "' . $experience->getTitle() . '" chez "' . $experience->getCompany() . '" vient d\'être supprimée.');
 
-        return $this->redirectToRoute('app_profil');
+        return $this->redirectToRoute('app_experiences_list');
         
     }
 }

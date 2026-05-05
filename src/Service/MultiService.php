@@ -26,15 +26,21 @@ class MultiService extends AbstractController
         if ($formPicture->isSubmitted() && $formPicture->isValid()) {
 
             $picture = $formPicture->get('photo')->getData();
+            if ($picture) {
+                $oldPic = $user->getPhoto();
+                $folder = 'pic_profile';
+                if ($oldPic) {
+                    $nameFile = str_replace('300x300-', '', $oldPic);
+                    $pictureService->delete($nameFile, $folder, 300, 300);
+                }
+                
+                //on appel de service d'ajout
+                $fichier = $pictureService->add($picture, $folder, 300, 300);
 
-            $folder = 'pic_profile';
-            //on appel de service d'ajout
-            $fichier = $pictureService->add($picture, $folder, 300, 300);
-
-            $user->setPhoto('300x300-' . $fichier);
-            $entityManager->flush($user);
-            $this->addFlash('success', 'Votre Nouvelle Photo de profil est prise en compte ');
-            //return $this->redirectToRoute('app_profil');
+                $user->setPhoto('300x300-' . $fichier);
+                $entityManager->flush($user);
+                $this->addFlash('success', 'Votre Nouvelle Photo de profil est prise en compte ');
+            }
         }
         return $formPicture;
     }

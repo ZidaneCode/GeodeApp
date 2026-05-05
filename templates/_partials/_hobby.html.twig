@@ -1,0 +1,70 @@
+{# templates/_partials/_hobby.html.twig #}
+{# === HOBBIES (Centres d'intérêt) === #}
+{% if user.hobbies is not empty %}
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingHobby">
+            <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseHobby"
+                    aria-expanded="false"
+                    aria-controls="collapseHobby">
+                
+                Centres d'intérêt
+            </button>
+        </h2>
+
+        <div id="collapseHobby"
+             class="accordion-collapse collapse"
+             aria-labelledby="headingHobby"
+             data-bs-parent="#userSections">
+
+            <div class="accordion-body">
+
+                {% for hobby in user.hobbies %}
+                    <div class="mb-3 border rounded p-3 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-start">
+
+                            <div>
+                                {# titre clairement affiché #}
+                                <h5 class="fw-bold mb-1">{{ hobby.title }}</h5>
+
+                                {% if hobby.description %}
+                                    <p class="mb-2">{{ hobby.description }}</p>
+                                {% endif %}
+
+                                {# badges #}
+                                {% if hobby.isPublic %}
+                                    <span class="badge bg-success me-1">Publique</span>
+                                {% else %}
+                                    <span class="badge bg-warning me-1">Privée</span>
+                                {% endif %}
+
+                                {% if hobby.isVisibleInCV %}
+                                    <span class="badge bg-success">Visible dans le CV</span>
+                                {% else %}
+                                    <span class="badge bg-info">Invisible dans le CV</span>
+                                {% endif %}
+                            </div>
+
+                            <div class="ms-3">
+                                <a href="{{ path('app_hobby_update', {'id': hobby.id}) }}"
+                                   class="btn btn-sm btn-outline-primary me-1" title="Modifier">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+
+                                <a href="{{ path('app_hobby_delete', {'id': hobby.id}) }}"
+                                   class="btn btn-sm btn-outline-danger" title="Supprimer"
+                                   onclick="return confirm('Supprimer ce centre d’intérêt ?');">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+    </div>
+{% endif %}

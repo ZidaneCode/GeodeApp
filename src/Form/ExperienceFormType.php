@@ -12,6 +12,9 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormError;
+use Symfony\Component\Form\FormEvent;
+use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ExperienceFormType extends AbstractType
@@ -101,6 +104,28 @@ class ExperienceFormType extends AbstractType
 
             // Propriétaire de l’expérience (l’utilisateur)
         ;
+        $builder->addEventListener(FormEvents::POST_SUBMIT, function (FormEvent $event) {
+            $form = $event->getForm();
+            $data = $event->getData();
+        
+            $startDate = $data->getStartDate();
+            $endDate   = $data->getEndDate();
+            $today     = new \DateTimeImmutable('today');
+        
+            // Vérification 1 : startDate doit être ≤ aujourd'hui
+            if ($startDate && $startDate > $today) {
+                $form->get('startDate')->addError(
+                    new FormError('La date de début ne peut pas être dans le futur.')
+                );
+            }
+        
+            // Vérification 2 : startDate < endDate seulement si endDate est rempli
+            if ($startDate && $endDate && $startDate >= $endDate) {
+                $form->get('startDate')->addError(
+                    new FormError('La date de début doit être antérieure à la date de fin.')
+                );
+            }
+        });
     }
 
     public function configureOptions(OptionsResolver $resolver): void

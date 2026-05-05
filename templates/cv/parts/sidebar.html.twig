@@ -1,0 +1,14 @@
+<div class="cv-sidebar">
+    <h3 class="cv-title">Langues</h3>
+    {% for lang in app.user.languages %}
+        <p>{{ lang.name }} – {{ lang.level }}</p>
+    {% endfor %}
+
+    <h3 class="cv-title">Centres d’intérêt</h3>
+    {% for hobby in app.user.hobbies %}
+        <p>{{ hobby.name }}</p>
+    {% endfor %}
+
+    <h3 class="cv-title">Permis</h3>
+    <p>{{ app.user.driverLicense ?? 'Non renseigné' }}</p>
+</div>

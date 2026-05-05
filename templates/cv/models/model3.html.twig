@@ -1,0 +1,54 @@
+<link rel="stylesheet" href="{{ asset('assets/css/cv/model3.css') }}">
+
+<div class="timeline-cv" id="cv-content">
+
+    <header class="header">
+        <div class="photo">
+            {% if user.photo %}
+                <img src="{{ asset('assets/uploads/pic_profile/mini/' ~ user.photo) }}">
+            {% else %}
+                <img src="{{ asset('assets/uploads/pic_profile/default.png') }}">
+            {% endif %}
+        </div>
+
+        <div>
+            <h1>{{ user.firstName }} {{ user.lastName }}</h1>
+            <p>{{ user.city }} - {{ user.email }} - {{ user.numbrePhone }}</p>
+        </div>
+    </header>
+
+    <section>
+        <h2>Expériences professionnelles</h2>
+        <div class="timeline">
+            {% for e in user.experiences %}
+                <div class="entry">
+                    <div class="dot"></div>
+                    <div class="content">
+                    
+                        <strong>{{ e.title }}</strong> – {{ e.company }}
+                        <br>
+                        <small>{{ e.startDate|date("Y") }} → {{ e.endDate ? e.endDate|date("Y") : "Actuellement" }}</small>
+                        <p>{{ e.description }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section>
+        <h2>Formations</h2>
+        <div class="timeline">
+            {% for f in user.formations %}
+                <div class="entry">
+                    <div class="dot"></div>
+                    <div class="content">
+                        <strong>{{ f.title }}</strong> – {{ f.institution }}
+                        <br>
+                        <small>{{ f.startDate|date("Y") }} - {{ f.endDate|date("Y") }}</small>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
