@@ -11,7 +11,9 @@ COPY . .
 ENV COMPOSER_ALLOW_SUPERUSER=1
 ENV APP_ENV=prod
 
-RUN composer install --no-dev --optimize-autoloader --no-scripts --no-plugins
+RUN composer install --no-dev --optimize-autoloader --no-scripts --no-plugins && \
+    composer dump-autoload --optimize
+RUN composer require symfony/runtime --no-scripts --no-plugins
 
 EXPOSE 8080
 
