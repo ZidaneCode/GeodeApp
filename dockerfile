@@ -13,6 +13,7 @@ ENV APP_ENV=prod
 
 RUN composer install --no-dev --optimize-autoloader --no-scripts --no-plugins && \
     composer dump-autoload --optimize
+RUN php bin/console assets:install public --env=prod --no-debug
 RUN composer require symfony/runtime --no-scripts --no-plugins
 
 EXPOSE 8080
