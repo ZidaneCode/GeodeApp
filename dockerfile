@@ -12,8 +12,10 @@ ENV COMPOSER_ALLOW_SUPERUSER=1
 ENV APP_ENV=prod
 
 RUN composer install --no-dev --optimize-autoloader --no-scripts
+RUN php bin/console importmap:install
+RUN php bin/console asset-map:compile
 RUN php bin/console asset-map:compile
 RUN php bin/console assets:install public --env=prod --no-debug
-RUN php bin/console importmap:install
+
 
 EXPOSE 8080
