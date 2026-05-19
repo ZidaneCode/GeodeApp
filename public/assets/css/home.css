@@ -1,0 +1,142 @@
+/* BASE */
+:root {
+    --bg-main: #f8fafc;
+    --bg-section: #ffffff;
+    --primary: #2563eb;
+    --primary-light: #3b82f6;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+  }  
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+  }
+  h1, h2, h3 {
+    word-break: break-word;
+    text-align: center;
+  }
+  
+  .container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 4rem 1.5rem;
+  }
+  
+  section {
+    width: 100%;
+  }
+  
+  /* HERO */
+  .hero {
+    background: linear-gradient(180deg, #eff6ff, #ffffff);
+    text-align: center;
+  }
+  
+  .hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+  
+  .hero h1 span {
+    color: var(--primary);
+  }
+  
+  .hero p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+  }
+  
+  /* BOUTONS */
+  .hero-actions {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+  
+  .btn {
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  
+  .btn.primary {
+    background: var(--primary);
+    color: white;
+  }
+  
+  .btn.primary:hover {
+    background: var(--primary-light);
+  }
+  
+  /* SEARCH */
+  .search-section {
+    background: var(--bg-section);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+  
+  .token-form {
+    max-width: 480px;
+    margin: auto;
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .token-form input {
+    flex: 1;
+    padding: 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  
+  .token-form button {
+    background: var(--primary);
+    border: none;
+    color: white;
+    padding: 0 1.2rem;
+    border-radius: 6px;
+  }
+  
+  /* STEPS */
+  .steps h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .step {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  
+  .step span {
+    color: var(--primary);
+    font-weight: 700;
+  }
+  
+  /* ABOUT */
+  .about {
+    background: var(--bg-section);
+  }
+  
+  .about p {
+    max-width: 700px;
+    color: var(--text-muted);
+  }
+  

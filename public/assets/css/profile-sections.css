@@ -1,0 +1,155 @@
+/* ============================================
+   PROFIL SECTIONS - CARTES PRINCIPALES
+   ============================================ */
+
+/* Conteneur principal des cartes */
+.profile-sections-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.8rem;
+    padding: 1rem 0;
+    margin-top: 1rem;
+}
+
+/* Cartes principales de catégories */
+.main-category-card {
+    background: white;
+    border-radius: 1.2rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.main-category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.12);
+}
+
+.main-category-card:active {
+    transform: translateY(-2px);
+}
+
+/* Header des cartes principales */
+.main-card-header {
+    padding: 2rem 1.5rem;
+    color: white;
+    position: relative;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.main-card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.main-card-icon i {
+    font-size: 3rem;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+}
+
+.main-card-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.main-card-count {
+    margin-top: 1rem;
+    font-size: 2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.3rem;
+}
+
+.main-card-count span {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    font-weight: normal;
+}
+
+/* Corps des cartes principales */
+.main-card-body {
+    padding: 1.5rem;
+    background: white;
+}
+
+.main-card-body p {
+    color: #6c757d;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+.main-card-footer {
+    text-align: right;
+    color: #667eea;
+    font-weight: 500;
+    font-size: 0.85rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #e9ecef;
+}
+
+.main-card-footer span {
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.main-category-card:hover .main-card-footer span {
+    transform: translateX(5px);
+}
+
+/* Message quand aucune section */
+.empty-sections-message {
+    background: linear-gradient(135deg, #f5f7fa 0%, #f8f9fa 100%);
+    border: 2px dashed #dee2e6;
+    border-radius: 1rem;
+    padding: 3rem;
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.empty-sections-message i {
+    font-size: 3rem;
+    color: #adb5bd;
+    margin-bottom: 1rem;
+}
+
+.empty-sections-message h4 {
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.empty-sections-message p {
+    color: #6c757d;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .profile-sections-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .main-card-header {
+        padding: 1.5rem 1rem;
+    }
+    
+    .main-card-header h3 {
+        font-size: 1.3rem;
+    }
+    
+    .main-card-icon {
+        font-size: 2.5rem;
+    }
+    
+    .main-card-count {
+        font-size: 1.8rem;
+    }
+}

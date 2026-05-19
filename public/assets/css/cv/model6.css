@@ -1,0 +1,152 @@
+/* =========================
+   RESET / GLOBAL
+========================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* CONTENEUR PDF */
+#cv-block-container {
+  width: 210mm;
+  min-height: 297mm;
+  background: #fff;
+  margin: 0 auto;
+  padding: 0;
+  position: relative;
+}
+
+/* WRAPPER */
+.cv-wrapper {
+  display: grid;
+  grid-template-columns: 32mm 178mm;
+  width: 210mm;
+  margin: 0;
+  padding: 0;
+}
+
+/* COLONNE GAUCHE */
+.cv-left {
+  background: #b4f0d8;
+  padding: 5px 8px 10px 8px;  /* moins de padding */
+  margin: 0;
+}
+
+/* PHOTO */
+.profile img {
+  width: 100px;   /* plus petite */
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(0,0,0,0.2);
+  margin-bottom: 10px;
+}
+
+/* TITRES GAUCHE */
+.cv-left h3 {
+  font-size: 12px; /* plus petit */
+  border-bottom: 1px solid #1f4fd8;
+  padding-bottom: 3px;
+  margin-bottom: 5px;
+}
+
+/* LISTES GAUCHE */
+.cv-left ul li {
+  font-size: 11px;  /* plus petit */
+  line-height: 1.2;
+  margin-bottom: 3px;
+}
+
+/* COLONNE DROITE */
+.cv-right {
+  padding: 5px 10px 10px 10px;
+}
+
+/* NOM / H1 */
+.cv-right h1 {
+  font-size: 18px; /* plus petit */
+  margin-bottom: 5px;
+}
+
+/* BIO / INTRO */
+.cv-right .intro {
+  font-size: 12px; /* plus petit */
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+/* TITRES DROITE H2 */
+.cv-right h2 {
+  font-size: 14px; /* plus petit */
+  margin-bottom: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #1f4fd8;
+}
+
+/* EXPERIENCES / PROJETS */
+.experience, .item {
+  margin-bottom: 10px;
+}
+
+.exp-header, .row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.exp-header strong, .row-head strong {
+  font-size: 12px; /* plus petit */
+}
+
+.dates {
+  font-size: 10px; /* plus petit */
+  color: #666;
+}
+
+.company {
+  font-size: 11px;
+  margin: 2px 0;
+}
+
+/* LISTES TÂCHES / DESCRIPTION */
+.tasks, .item ul {
+  list-style: disc;
+  margin-left: 12px;
+  font-size: 10px; /* plus petit */
+  line-height: 1.2;
+}
+
+/* TECHNOLOGIES / BADGES */
+.technologies span, .technologies-tag {
+  display: inline-block;
+  background: #eef2ff;
+  color: #1f4fd8;
+  padding: 2px 6px;  /* plus petit */
+  border-radius: 999px;
+  font-size: 9px;    /* plus petit */
+  margin: 2px 4px 0 0;
+}
+
+/* BORDEUR ROUGE SI DÉPASSEMENT */
+#cv-block-container.border-warning {
+  border: 3px solid red !important;
+}
+
+/* FIXE POUR MOBILE */
+@media (max-width: 768px) {
+  .cv-wrapper {
+      grid-template-columns: 32mm 178mm !important;
+      width: 210mm !important;
+  }
+
+  #cv-block-container {
+      width: 210mm !important;
+  }
+}

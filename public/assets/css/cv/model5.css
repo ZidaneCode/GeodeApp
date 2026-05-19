@@ -1,0 +1,32 @@
+.cv-apple {
+    background: white;
+    padding: 40px;
+    border: 1px solid #ddd;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+header {
+    text-align: center;
+}
+
+header img {
+    width: 130px;
+    border-radius: 50%;
+    border: 2px solid #111;
+    margin-bottom: 15px;
+}
+
+h1 {
+    margin: 0;
+    font-weight: 300;
+}
+
+h2 {
+    margin-top: 35px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.item {
+    margin-bottom: 18px;
+}

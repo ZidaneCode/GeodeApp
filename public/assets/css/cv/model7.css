@@ -1,0 +1,244 @@
+/* ===============================
+   RESET GLOBAL
+================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ===============================
+   CONTAINER A4 FIXE
+================================= */
+#cv-block-container {
+    width: 210mm;
+    min-height: 297mm;
+    display: flex;
+    flex-direction: row;
+    background: #ffffff;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Wrapper grid */
+.cv-wrapper {
+    display: grid;
+    grid-template-columns: 65mm 145mm; /* gauche / droite */
+    width: 100%;
+    height: 100%;                     /* IMPORTANT */
+}
+
+/* ===============================
+   COLONNES
+================================= */
+.cv-left, .cv-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 100%;                       /* prend toute la hauteur */
+}
+
+/* Espace flexible si contenu court */
+.cv-left::after, .cv-right::after {
+    content: "";
+    flex-grow: 1;
+}
+
+/* ===============================
+   LEFT COLUMN
+================================= */
+.cv-left {
+    background: #0f172a;      /* foncé */
+    color: #ffffff;            /* texte clair par défaut */
+    padding: 20px 18px;
+}
+
+/* PHOTO */
+.profile {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.profile img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #3b82f6;
+}
+
+/* LEFT SECTIONS */
+.cv-left .cv-section {
+    margin-bottom: 18px;
+}
+
+.cv-left .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #3b82f6;
+    padding-bottom: 4px;
+    letter-spacing: 0.5px;
+    color: #3b82f6;               /* titres bien visibles sur foncé */
+}
+
+/* LISTES (CONTACT, LANGUES, CENTRES) */
+.info-list li {
+    font-size: 11px;
+    margin-bottom: 5px;
+    line-height: 1.4;
+    color: #f3f4f6;               /* texte clair visible */
+}
+
+/* BIO */
+.bio {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #f3f4f6;
+    text-align: justify;
+}
+
+/* FORMATIONS */
+.cv-left .entry {
+    margin-bottom: 12px;
+}
+
+.cv-left .entry-title {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #ffffff;               /* visible sur fond foncé */
+}
+
+.cv-left .entry-subtitle {
+    font-size: 11px;
+    color: #d1d5db;               /* gris clair */
+}
+
+.cv-left .entry-date {
+    font-size: 10px;
+    color: #9ca3af;               /* gris plus clair */
+}
+
+/* ===============================
+   RIGHT COLUMN
+================================= */
+.cv-right {
+    padding: 25px 28px;
+}
+
+/* HEADER NAME */
+.cv-header {
+    margin-bottom: 20px;
+}
+
+.cv-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* SECTIONS RIGHT */
+.cv-right .cv-section {
+    margin-bottom: 22px;
+}
+
+.cv-right .section-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #3b82f6;
+    padding-bottom: 4px;
+    color: #0f172a;
+}
+.cv-header h1 {
+    font-size: 50px;  /* la taille que tu veux */
+    font-weight: 700;  /* optionnel : rend le titre plus épais */
+    line-height: 1.2;  /* optionnel : espace entre les lignes si le nom est long */
+}
+
+/* ENTRY BLOCK */
+.entry {
+    margin-bottom: 16px;
+}
+
+.entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+}
+
+.entry-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827; /* titres expériences/projets uniformes */
+}
+
+.entry-date {
+    font-size: 10px;
+    color: #6b7280;
+}
+
+.entry-subtitle {
+    font-size: 11px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #374151;
+}
+
+.entry-description {
+    font-size: 10.5px;
+    margin-left: 16px;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.entry-description li {
+    margin-bottom: 3px;
+}
+
+/* ===============================
+   TECHNOLOGIES (exp + projets)
+================================= */
+.tech-container {
+    margin-top: 6px;
+}
+
+.tech-label {
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: block;
+    color: #0f172a; /* bleu foncé uniforme */
+}
+
+.tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.tech-badge {
+    background: #3b82f6; /* couleur uniforme bleu vif */
+    color: #ffffff;
+    font-size: 9px;
+    padding: 3px 7px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+/* ===============================
+   MOBILE FIX (pas de responsive break)
+================================= */
+@media (max-width: 768px) {
+    .cv-wrapper {
+        grid-template-columns: 65mm 145mm !important;
+        width: 210mm !important;
+    }
+
+    #cv-block-container {
+        width: 210mm !important;
+    }
+}

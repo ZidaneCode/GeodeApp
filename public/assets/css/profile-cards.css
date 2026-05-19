@@ -1,0 +1,273 @@
+
+
+/* Conteneur des cartes détaillées */
+.detailed-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem 0;
+    margin-top: 1.5rem;
+}
+
+/* Cartes détaillées - Style unifié */
+.detailed-card {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.detailed-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Header des cartes détaillées - Utilisation des mêmes dégradés que les cartes principales */
+.detailed-card-header {
+    padding: 1.25rem;
+    color: white;
+    position: relative;
+    transition: all 0.3s;
+}
+
+/* Couleurs par catégorie (identiques aux cartes principales) */
+.detailed-card-header.experience {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.detailed-card-header.competence {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.detailed-card-header.projet {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.detailed-card-header.formation {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.detailed-card-header.langue {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.detailed-card-header.hobby {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    color: #333;
+}
+
+/* Structure du header */
+.detailed-card-header h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.detailed-card-header h4 i {
+    font-size: 1.2rem;
+}
+
+.detailed-card-header p {
+    margin: 0.5rem 0 0 0;
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+/* Badge dans la carte */
+.card-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+}
+
+/* Contenu de la carte (caché par défaut) */
+.detailed-card-content {
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+}
+
+.detailed-card.active .detailed-card-content {
+    max-height: 600px;
+    padding: 1.25rem;
+}
+
+/* Animation d'ouverture */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.detailed-card.active .detailed-card-content > div {
+    animation: slideDown 0.3s ease-out;
+}
+
+/* Indicateur d'ouverture */
+.card-indicator {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    font-size: 1.2rem;
+    opacity: 0.5;
+    transition: transform 0.3s ease;
+    pointer-events: none;
+}
+
+.detailed-card.active .card-indicator {
+    transform: rotate(180deg);
+}
+
+/* Badges de statut */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.7rem;
+    border-radius: 20px;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.status-badge.public {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.status-badge.private {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+.status-badge.cv-visible {
+    background: #cce5ff;
+    color: #004085;
+    border: 1px solid #b8daff;
+}
+
+.status-badge.cv-hidden {
+    background: #e2e3e5;
+    color: #383d41;
+    border: 1px solid #d6d8db;
+}
+
+/* Boutons d'action */
+.card-actions {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.btn-icon {
+    padding: 0.375rem 0.875rem;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.btn-icon i {
+    font-size: 0.9rem;
+}
+
+.btn-icon:hover {
+    transform: translateY(-2px);
+}
+
+/* Progress bar pour niveaux */
+.progress-level {
+    height: 6px;
+    border-radius: 3px;
+    background: #e9ecef;
+    margin: 0.5rem 0;
+}
+
+.progress-level-bar {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    transition: width 0.3s;
+}
+
+/* Métadonnées */
+.card-metadata {
+    margin: 0.75rem 0;
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.card-metadata i {
+    width: 1.2rem;
+    display: inline-block;
+}
+
+/* En-tête de page de liste */
+.list-header {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.list-header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.list-header p {
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .detailed-cards-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .detailed-card-header {
+        padding: 1rem;
+    }
+    
+    .detailed-card.active .detailed-card-content {
+        padding: 1rem;
+    }
+    
+    .card-badge {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.6rem;
+    }
+    
+    .btn-icon {
+        padding: 0.3rem 0.7rem;
+        font-size: 0.8rem;
+    }
+}

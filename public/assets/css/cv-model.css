@@ -1,0 +1,313 @@
+/* DESIGN MODERNE */
+.hero-section {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    padding: 3rem 0;
+    margin-bottom: 2rem;
+    border-radius: 0 0 2rem 2rem;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.cv-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+}
+
+.models-section {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.models-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.cv-btn {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+
+.cv-btn:hover {
+    transform: translateY(-2px);
+}
+
+.preview-section {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 0 !important;  /* ← SUPPRIME LE PADDING */
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0;
+    padding: 1rem 1.5rem;
+    border-bottom: 2px solid #e9ecef;
+    background: white;
+}
+
+.badge-model {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 0.25rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+}
+
+/* ===== CONTENEUR CV - PREND TOUTE LA LARGEUR ===== */
+.cv-wrapper {
+    background: white;
+    border-radius: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block;
+    overflow-x: auto;
+}
+
+/* Le conteneur principal du CV - PAS DE MARGE NI PADDING */
+.pdf-wrapper, 
+#cv-block-container {
+    width: 100% !important;  /* ← PREND TOUTE LA LARGEUR */
+    min-height: auto !important;
+    height: auto !important;
+    background: white;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* Le contenu du CV */
+#cv-block-container > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Bouton téléchargement */
+.btn-download {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 3rem;
+    width: 100%;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-download:hover {
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title { 
+        font-size: 1.8rem; 
+    }
+    .models-grid { 
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); 
+    }
+}
+
+/* Pour l'impression PDF */
+@media print {
+    .cv-wrapper {
+        background: white;
+        padding: 0;
+        margin: 0;
+    }
+    #cv-block-container {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+}
+/* ============================================
+   RESPONSIVE - TOUS LES APPAREILS
+   ============================================ */
+
+/* Tablette (entre 768px et 1024px) */
+@media (max-width: 1024px) {
+    .cv-container {
+        padding: 0 1rem 2rem;
+    }
+    
+    .models-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 0.75rem;
+    }
+    
+    .cv-btn {
+        padding: 0.6rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Mobile (moins de 768px) */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 2rem 0;
+        margin-bottom: 1rem;
+    }
+    
+    .hero-title {
+        font-size: 1.5rem;
+    }
+    
+    .hero-section p {
+        font-size: 0.85rem;
+        padding: 0 1rem;
+    }
+    
+    .cv-container {
+        padding: 0 0.75rem 1.5rem;
+    }
+    
+    .models-section {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .models-section h3 {
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .models-grid {
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        gap: 0.5rem;
+    }
+    
+    .cv-btn {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    .preview-header {
+        padding: 0.75rem 1rem;
+    }
+    
+    .preview-header h3 {
+        font-size: 1rem;
+        margin: 0;
+    }
+    
+    .badge-model {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.75rem;
+    }
+    
+    .btn-download {
+        padding: 0.75rem;
+        font-size: 0.95rem;
+    }
+    
+    .btn-download i {
+        font-size: 0.9rem;
+    }
+}
+
+/* Petit mobile (moins de 480px) */
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.3rem;
+    }
+    
+    .models-grid {
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    }
+    
+    .cv-btn {
+        padding: 0.4rem;
+        font-size: 0.7rem;
+    }
+    
+    .cv-btn i {
+        font-size: 0.8rem;
+    }
+    
+    .preview-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+    
+    .btn-download {
+        padding: 0.6rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* Pour le contenu du CV en mobile */
+@media (max-width: 768px) {
+    /* Force le CV à être scrollable horizontalement */
+    #cv-block-container {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Le CV conserve sa largeur A4 mais on peut scroller */
+    #cv-block-container > div {
+        width: 210mm !important;
+        min-width: 210mm !important;
+        margin: 0 auto !important;
+        transform: scale(0.95);
+        transform-origin: center top;
+    }
+    
+    /* Message pour indiquer qu'on peut scroller */
+    .preview-section {
+        position: relative;
+    }
+    
+    .preview-section::after {
+        content: "← Glisser pour voir tout le CV →";
+        display: block;
+        text-align: center;
+        font-size: 0.7rem;
+        color: #6c757d;
+        padding: 0.5rem;
+        background: #f8f9fa;
+        border-top: 1px solid #e9ecef;
+    }
+}
+
+/* Pour les appareils tactiles */
+@media (hover: none) and (max-width: 768px) {
+    .cv-btn:active {
+        transform: scale(0.95);
+    }
+    
+    .btn-download:active {
+        transform: scale(0.98);
+    }
+}

@@ -1,0 +1,262 @@
+/* ==========================
+   STRUCTURE GÉNÉRALE
+========================== */
+
+.cv-two-columns {
+    display: grid;
+    grid-template-columns: 30% 70%;
+    gap: 18px;
+    background: #ffffff;
+    border: 1px solid #ccc;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #222;
+    padding: 18px;
+}
+
+/* Eviter coupure PDF */
+.cv-two-columns,
+.item {
+    page-break-inside: avoid;
+}
+
+
+/* ==========================
+   COLONNE GAUCHE
+========================== */
+
+.left {
+    background: #f4f6f8;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Photo */
+.photo {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.left img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #444;
+}
+
+/* Titres gauche */
+.left h3 {
+    font-size: 15px;
+    color: #1f3a8a;
+    margin: 16px 0 8px;
+    border-bottom: 2px solid #9ca3af;
+    padding-bottom: 4px;
+}
+
+/* Listes gauche */
+.left ul {
+    list-style: disc;
+    padding-left: 18px;
+    margin: 0 0 12px 0;
+}
+
+.left li {
+    margin-bottom: 5px;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.left a {
+    color: #1f3a8a;
+    text-decoration: none;
+}
+
+.left a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================
+   COLONNE DROITE
+========================== */
+
+.right {
+    padding: 20px;
+}
+
+/* Nom */
+.right h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1f3a8a;
+    margin-bottom: 8px;
+}
+
+/* Bio */
+.bio {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+/* Titres sections */
+.right h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1f3a8a;
+    margin: 18px 0 10px;
+    border-bottom: 2px solid #9ca3af;
+    padding-bottom: 4px;
+}
+
+
+/* ==========================
+   ITEMS (expérience / formation / projet)
+========================== */
+
+.item {
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+/* Ligne titre + dates */
+.row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+/* titre */
+.row-head strong {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* dates */
+.dates {
+    font-size: 12px;
+    color: #555;
+    white-space: nowrap;
+}
+
+/* sous-ligne (entreprise, école…) */
+.sub {
+    font-size: 13px;
+    color: #333;
+    margin-top: 2px;
+}
+
+/* description */
+.item p {
+    font-size: 13px;
+    margin-top: 6px;
+    color: #444;
+}
+/* ==========================
+   FORMATIONS COLONNE GAUCHE
+========================== */
+
+.left-formations {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 14px;
+}
+
+.left-formations li {
+    margin-bottom: 10px;
+}
+
+.lf-title {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.lf-school {
+    font-size: 12px;
+    color: #333;
+}
+
+.lf-dates {
+    font-size: 12px;
+    color: #666;
+}
+.left a {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================
+   COMPÉTENCES
+========================== */
+
+.competences-section .cat-title {
+    font-weight: 600;
+    margin: 8px 0 4px;
+    font-size: 14px;
+    color: #333;
+}
+
+.competences-section ul {
+    margin-left: 18px;
+    padding: 0;
+}
+
+.competences-section li {
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+
+/* ==========================
+   PROJETS
+========================== */
+
+.right ul {
+    padding-left: 18px;
+}
+
+.right li {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+
+/* ==========================
+   LIENS
+========================== */
+
+a {
+    color: #1f3a8a;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================
+   IMPRESSION PDF
+========================== */
+
+@media print {
+
+    body {
+        margin: 0;
+    }
+
+    .cv-two-columns {
+        border: none;
+        padding: 0;
+    }
+
+    a {
+        text-decoration: none;
+        color: black;
+    }
+}

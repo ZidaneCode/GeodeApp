@@ -1,0 +1,126 @@
+/* ===== FORMAT A4 - PLEINE PAGE ===== */
+
+/* Conteneur principal - HAUTEUR FIXE */
+.cv-container.model1 {
+    width: 210mm;
+    height: 297mm;  /* Force la hauteur exacte A4 */
+    background: white;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Grille - Prend toute la hauteur */
+.cv-grid {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Colonne gauche - Pleine hauteur */
+.cv-left {
+    width: 30%;
+    background: #f8f9fa;
+    padding: 20px;
+    height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* Colonne droite - Pleine hauteur */
+.cv-right {
+    width: 70%;
+    background: white;
+    padding: 25px;
+    height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Pousse le dernier élément vers le bas si nécessaire */
+.cv-right > :last-child {
+    margin-bottom: auto;
+}
+
+/* Photo */
+.cv-photo-wrapper {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.cv-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #667eea;
+}
+
+/* Sections gauche */
+.cv-left-section {
+    margin-bottom: 25px;
+}
+
+.cv-left-section h3 {
+    color: #667eea;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+/* Header */
+.cv-header-block h1 {
+    color: #2d3748;
+    font-size: 24px;
+    margin: 0 0 10px 0;
+}
+
+.cv-header-block p {
+    margin: 5px 0;
+    color: #4a5568;
+}
+
+/* Titres section */
+.section-title {
+    color: #667eea;
+    font-size: 1.1rem;
+    border-left: 4px solid #667eea;
+    padding-left: 12px;
+    margin: 20px 0 15px 0;
+}
+
+.section-title:first-of-type {
+    margin-top: 0;
+}
+
+/* Items */
+.cv-item {
+    margin-bottom: 15px;
+}
+
+.cv-item p {
+    margin: 5px 0 0 0;
+    font-size: 0.85rem;
+    color: #4a5568;
+}
+
+hr {
+    border: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    margin: 15px 0;
+}
+
+/* Cache les barres de défilement à l'impression */
+@media print {
+    .cv-left, .cv-right {
+        overflow: visible;
+    }
+}
