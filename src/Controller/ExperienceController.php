@@ -84,7 +84,7 @@ final class ExperienceController extends AbstractController
             $this->addFlash('success', 'L\'expérience "' . $experience->getTitle() . '" chez "' . $experience->getCompany() . '" a été mise à jour avec succès !');
 
 
-            return $this->redirectToRoute('e'); // ou la page de liste d'expériences
+            return $this->redirectToRoute('app_profile'); // ou la page de liste d'expériences
         }
 
         return $this->render('experience/update.html.twig', [
