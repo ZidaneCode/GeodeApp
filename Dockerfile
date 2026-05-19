@@ -11,13 +11,13 @@ COPY . .
 ENV COMPOSER_ALLOW_SUPERUSER=1
 ENV APP_ENV=prod
 
+# Install PHP dependencies
 RUN composer install --no-dev --optimize-autoloader --no-scripts
-RUN php bin/console importmap:install
-RUN php bin/console asset-map:compile
-RUN php bin/console asset-map:compile
-RUN php bin/console assets:install public --env=prod --no-debug
+
+# Install & build Symfony assets (PROD ONLY)
 RUN php bin/console importmap:install --env=prod
 RUN php bin/console asset-map:compile --env=prod
 
 EXPOSE 8080
-CMD ["php", "-S", "0.0.0.0:8080", "-t", "public"]
+
+CMD ["sh", "-c", "php -S 0.0.0.0:$PORT -t public"]
