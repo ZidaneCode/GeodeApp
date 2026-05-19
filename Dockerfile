@@ -16,7 +16,8 @@ RUN php bin/console importmap:install
 RUN php bin/console asset-map:compile
 RUN php bin/console asset-map:compile
 RUN php bin/console assets:install public --env=prod --no-debug
-
+RUN php bin/console importmap:install --env=prod
+RUN php bin/console asset-map:compile --env=prod
 
 EXPOSE 8080
 CMD ["php", "-S", "0.0.0.0:8080", "-t", "public"]
