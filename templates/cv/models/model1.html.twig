@@ -1,125 +1,209 @@
-<link rel="stylesheet" href="{{ asset('assets/css/cv/model1.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/cv/model4.css') }}">
 
-<div class="cv-container model1" id="cv-content">
+<div class="cv-two-columns" id="cv-content">
 
-    <div class="cv-grid">
+    <!-- COLONNE GAUCHE -->
+    <div class="left">
 
-        {# ===================== COLONNE GAUCHE (30%) ===================== #}
-        <aside class="cv-left">
+        <div class="photo-wrapper">
+            {% if user.photo %}
+                <img class="photo" src="{{ asset('assets/uploads/pic_profile/mini/' ~ user.photo) }}" alt="Photo">
+            {% else %}
+                <img class="photo" src="{{ asset('assets/uploads/pic_profile/default.png') }}" alt="Photo">
+            {% endif %}
+        </div>
 
-            {# Photo centrée #}
-            <div class="cv-photo-wrapper">
-                {% if user.photo %}
-                    <img src="{{ asset('assets/uploads/pic_profile/mini/' ~ user.photo) }}"
-                         alt="Photo"
-                         class="cv-photo">
-                {% else %}
-                    <img src="{{ asset('assets/uploads/pic_profile/default.png') }}"
-                         alt="Photo"
-                         class="cv-photo">
+        {% if user.bio %}
+            <p class="bio">{{ user.bio }}</p>
+        {% endif %}
+
+        <div class="sidebar-section">
+            <h3 class="sidebar-title">Contact</h3>
+            <ul class="sidebar-list">
+                {% if user.email %}
+                    <li class="sidebar-item">
+                        <span class="sidebar-icon">✉</span>
+                        <span>{{ user.email }}</span>
+                    </li>
                 {% endif %}
-            </div>
-
-            <div class="cv-left-section">
-                <h3>Langues</h3>
-                {% for lang in user.languages %}
-                    <p>{{ lang.name }} — {{ lang.level }}</p>
-                {% else %}
-                    <p class="text-muted small">Aucune langue renseignée</p>
-                {% endfor %}
-            </div>
-
-            <div class="cv-left-section">
-                <h3>Centres d'intérêt</h3>
-                {% for loisir in user.hobbies %}
-                    <p>{{ loisir.title }}</p>
-                {% else %}
-                    <p class="text-muted small">Non renseigné</p>
-                {% endfor %}
-            </div>
-
-            <div class="cv-left-section">
-                <h3>Permis</h3>
-                {% if user.driverLicense %}
-                    <p>{{ user.driverLicense }}</p>
-                {% else %}
-                    <p class="text-muted small">Non renseigné</p>
+                {% if user.numbrePhone %}
+                    <li class="sidebar-item">
+                        <span class="sidebar-icon">✆</span>
+                        <span>{{ user.numbrePhone }}</span>
+                    </li>
                 {% endif %}
-            </div>
-
-        </aside>
-
-        {# ===================== COLONNE DROITE (70%) ===================== #}
-        <main class="cv-right">
-
-            {# -------- HEADER IDENTITÉ -------- #}
-            <div class="cv-header-block">
-                <h1>{{ user.firstName }} {{ user.lastName }}</h1>
-                {% if user.city or user.postalCode %}
-                    <p>{{ user.city }} {{ user.postalCode }}</p>
+                {% if user.city %}
+                    <li class="sidebar-item">
+                        <span class="sidebar-icon">◎</span>
+                        <span>{{ user.city }}{% if user.postalCode %} {{ user.postalCode }}{% endif %}</span>
+                    </li>
                 {% endif %}
-                <p>{{ user.email }}</p>
-                <p>{{ user.numbrePhone }}</p>
-            </div>
+                {% if user.linkedin %}
+                    <li class="sidebar-item">
+                        <span class="sidebar-icon">in</span>
+                        <a href="{{ user.linkedin }}" target="_blank">{{ user.linkedin }}</a>
+                    </li>
+                {% endif %}
+                {% if user.github %}
+                    <li class="sidebar-item">
+                        <span class="sidebar-icon">&#60;/&#62;</span>
+                        <a href="{{ user.github }}" target="_blank">{{ user.github }}</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
 
-            <hr>
-
-            {# -------- EXPÉRIENCES -------- #}
-            {% set exps = user.experiences|filter(e => e.isVisibleInCV) %}
-            {% if exps is not empty %}
-                <section>
-                    <h2 class="section-title">Expériences professionnelles</h2>
-                    {% for e in exps %}
-                        <div class="cv-item">
-                            <strong>{{ e.title }}</strong> — {{ e.company }}<br>
-                            <small>
-                                {{ e.startDate|date('m/Y') }}
-                                {% if e.endDate %}
-                                    - {{ e.endDate|date('m/Y') }}
-                                {% elseif e.isCurrent %} 
-                                    - En cours
+        {% if user.formations|filter(f => f.isVisibleInCV) is not empty %}
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Formations</h3>
+                {% for f in user.formations %}
+                    {% if f.isVisibleInCV %}
+                        <div class="formation-item">
+                            <div class="formation-title">{{ f.title }}</div>
+                            <div class="formation-school">{{ f.institution }}</div>
+                            <div class="formation-dates">
+                                {{ f.startDate|format_date(pattern="MMM yyyy", locale="fr") }}
+                                —
+                                {% if f.endDate %}
+                                    {{ f.endDate|format_date(pattern="MMM yyyy", locale="fr") }}
+                                {% else %}
+                                    En cours
                                 {% endif %}
-                            </small>
-                            {% if e.description %}
-                                <p>{{ e.description }}</p>
-                            {% endif %}
+                            </div>
                         </div>
-                    {% endfor %}
-                </section>
-            {% endif %}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
 
-            {# -------- FORMATIONS -------- #}
-            {% set forms = user.formations|filter(f => f.isVisibleInCV) %}
-            {% if forms is not empty %}
-                <section>
-                    <h2 class="section-title">Formations</h2>
-                    {% for f in forms %}
-                        <div class="cv-item">
-                            <strong>{{ f.title }}</strong> — {{ f.institution }}<br>
-                            <small>{{ f.startDate|date('Y') }} - {{ f.endDate|date('Y') }}</small>
-                        </div>
-                    {% endfor %}
-                </section>
-            {% endif %}
+        <div class="sidebar-section">
+            <h3 class="sidebar-title">Langues</h3>
+            <ul class="sidebar-list">
+                {% for lang in user.getLanguages %}
+                    <li class="lang-item">
+                        <span class="lang-name">{{ lang.name }}</span>
+                        <span class="lang-badge">{{ lang.level }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
 
-            {# -------- PROJETS -------- #}
-            {% set projs = user.projects|filter(p => p.isVisibleInCV) %}
-            {% if projs is not empty %}
-                <section>
-                    <h2 class="section-title">Projets</h2>
-                    {% for p in projs %}
-                        <div class="cv-item">
-                            <strong>{{ p.title }}</strong>
-                            {% if p.description %}
-                                <p>{{ p.description }}</p>
-                            {% endif %}
-                        </div>
+        {% if user.hobbies is not empty %}
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Centres d'intérêt</h3>
+                <ul class="sidebar-list">
+                    {% for loisir in user.hobbies %}
+                        <li class="hobby-item">{{ loisir.title }}</li>
                     {% endfor %}
-                </section>
-            {% endif %}
-
-        </main>
+                </ul>
+            </div>
+        {% endif %}
 
     </div>
 
+    <!-- COLONNE DROITE -->
+    <div class="right">
+
+        <div class="right-header">
+            <h1 class="main-name">{{ user.firstName }} {{ user.lastName }}</h1>
+        </div>
+
+        {% set visibleExperiences = user.experiences|filter(e => e.isVisibleInCV) %}
+        {% if visibleExperiences is not empty %}
+            <section class="cv-section">
+                <h2 class="section-title">Expériences</h2>
+                <div class="timeline">
+                    {% for e in user.experiences %}
+                        {% if e.isVisibleInCV %}
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="item-header">
+                                        <div class="item-title-block">
+                                            <strong class="item-title">{{ e.title }}</strong>
+                                            {% if e.contractType %}
+                                                <span class="contract-badge">{{ e.contractType }}</span>
+                                            {% endif %}
+                                        </div>
+                                        <span class="item-dates">
+                                            {{ e.startDate|format_date(pattern="MMM yyyy", locale="fr") }}
+                                            —
+                                            {% if e.endDate %}
+                                                {{ e.endDate|format_date(pattern="MMM yyyy", locale="fr") }}
+                                            {% else %}
+                                                En cours
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    <div class="item-company">{{ e.company }}</div>
+                                    {% if e.description %}
+                                        <p class="item-description">{{ e.description }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        {% set visibleCompetences = user.competences|filter(c => c.isVisibleInCV) %}
+        {% if visibleCompetences is not empty %}
+            <section class="cv-section">
+                <h2 class="section-title">Compétences</h2>
+                {% set categories = {} %}
+                {% for c in visibleCompetences %}
+                    {% set cat = c.category ?? 'Autres' %}
+                    {% set categories = categories|merge({
+                        (cat): (categories[cat] is defined ? categories[cat]|merge([c]) : [c])
+                    }) %}
+                {% endfor %}
+                <div class="competences-grid">
+                    {% for category, list in categories %}
+                        <div class="competence-group">
+                            <p class="competence-cat">{{ category }}</p>
+                            <div class="competence-tags">
+                                {% for c in list %}
+                                    <span class="competence-tag">{{ c.name }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        {% if user.projects|filter(p => p.isVisibleInCV) is not empty %}
+            <section class="cv-section">
+                <h2 class="section-title">Projets</h2>
+                <div class="timeline">
+                    {% for p in user.projects %}
+                        {% if p.isVisibleInCV %}
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="item-header">
+                                        <strong class="item-title">{{ p.title }}</strong>
+                                        <span class="item-dates">
+                                            {{ p.startedAt|format_date(pattern="MMM yyyy", locale="fr") }}
+                                            —
+                                            {% if p.endedAt %}
+                                                {{ p.endedAt|format_date(pattern="MMM yyyy", locale="fr") }}
+                                            {% else %}
+                                                En cours
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    {% if p.description %}
+                                        <p class="item-description">{{ p.description }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+    </div>
 </div>
