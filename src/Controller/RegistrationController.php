@@ -92,7 +92,7 @@ class RegistrationController extends AbstractController
     ////////////////////////////////////////////////////////////////////////////
     //une autre méthode pour completer et valider l'inscription de l'utilisateur
 
-    #[Route("/Valider_Mon_Compte/{token}",name:'app_user_activation')]
+    #[Route("/Valider_Mon_Compte/{token}",name:'app_user_activation',requirements: ['token' => '.+'])]
     public function verify( $token ,JWTService $jwt,UserRepository $userRepository,EntityManagerInterface $entityManager):Response
     {
         
