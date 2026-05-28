@@ -1,4 +1,7 @@
-/* DESIGN MODERNE */
+/* ============================================
+   DESIGN GÉNÉRAL
+   ============================================ */
+
 .hero-section {
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
     color: white;
@@ -23,6 +26,10 @@
     padding: 0 1.5rem 3rem;
 }
 
+/* ============================================
+   SECTION MODÈLES
+   ============================================ */
+
 .models-section {
     background: white;
     border-radius: 1.5rem;
@@ -39,30 +46,41 @@
 
 .cv-btn {
     width: 100%;
-    padding: 0.75rem;
+    padding: 10px 24px;
+    border: 2px solid #3c77dd;
+    background: transparent;
+    color: #3c77dd;
     border-radius: 0.75rem;
-    transition: transform 0.2s;
+    font-size: 15px;
     cursor: pointer;
+    transition: all 0.2s;
 }
 
-.cv-btn:hover {
+.cv-btn:hover,
+.cv-btn.active {
+    background: #3c77dd;
+    color: #fff;
     transform: translateY(-2px);
 }
+
+/* ============================================
+   SECTION APERÇU
+   ============================================ */
 
 .preview-section {
     background: white;
     border-radius: 1.5rem;
-    padding: 0 !important;  /* ← SUPPRIME LE PADDING */
+    padding: 0;
     margin-bottom: 2rem;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     overflow: hidden;
+    position: relative;
 }
 
 .preview-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 0;
     padding: 1rem 1.5rem;
     border-bottom: 2px solid #e9ecef;
     background: white;
@@ -76,42 +94,32 @@
     font-size: 0.8rem;
 }
 
-/* ===== CONTENEUR CV - PREND TOUTE LA LARGEUR ===== */
-.cv-wrapper {
-    background: white;
-    border-radius: 0;
-    padding: 0 !important;
-    margin: 0 !important;
-    display: block;
-    overflow-x: auto;
+/* ============================================
+   APERÇU CV CENTRÉ
+   ============================================ */
+
+.cv-preview-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px;
+    background: #f0f2f5;
+    min-height: 500px;
 }
 
-/* Le conteneur principal du CV - PAS DE MARGE NI PADDING */
-.pdf-wrapper, 
 #cv-block-container {
-    width: 100% !important;  /* ← PREND TOUTE LA LARGEUR */
-    min-height: auto !important;
-    height: auto !important;
-    background: white;
-    margin: 0 !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-    overflow: visible !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    box-sizing: border-box;
 }
 
-/* Le contenu du CV */
-#cv-block-container > div {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-}
+/* ============================================
+   BOUTON TÉLÉCHARGEMENT
+   ============================================ */
 
-/* Bouton téléchargement */
 .btn-download {
     background: linear-gradient(135deg, #10b981, #059669);
     border: none;
@@ -129,166 +137,115 @@
     transform: translateY(-2px);
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .hero-title { 
-        font-size: 1.8rem; 
-    }
-    .models-grid { 
-        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); 
-    }
-}
+/* ============================================
+   IMPRESSION PDF
+   ============================================ */
 
-/* Pour l'impression PDF */
 @media print {
-    .cv-wrapper {
-        background: white;
-        padding: 0;
-        margin: 0;
-    }
     #cv-block-container {
         margin: 0 !important;
         padding: 0 !important;
+        box-shadow: none !important;
     }
 }
+
 /* ============================================
-   RESPONSIVE - TOUS LES APPAREILS
+   RESPONSIVE — TABLETTE (≤ 1024px)
    ============================================ */
 
-/* Tablette (entre 768px et 1024px) */
 @media (max-width: 1024px) {
     .cv-container {
         padding: 0 1rem 2rem;
     }
-    
+
     .models-grid {
         grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
         gap: 0.75rem;
     }
-    
+
     .cv-btn {
         padding: 0.6rem;
         font-size: 0.9rem;
     }
 }
 
-/* Mobile (moins de 768px) */
+/* ============================================
+   RESPONSIVE — MOBILE (≤ 768px)
+   ============================================ */
+
 @media (max-width: 768px) {
     .hero-section {
         padding: 2rem 0;
         margin-bottom: 1rem;
     }
-    
+
     .hero-title {
         font-size: 1.5rem;
     }
-    
+
     .hero-section p {
         font-size: 0.85rem;
         padding: 0 1rem;
     }
-    
+
     .cv-container {
         padding: 0 0.75rem 1.5rem;
     }
-    
+
     .models-section {
         padding: 1rem;
         margin-bottom: 1rem;
     }
-    
+
     .models-section h3 {
         font-size: 1rem;
         margin-bottom: 0.75rem;
     }
-    
+
     .models-grid {
         grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
         gap: 0.5rem;
     }
-    
+
     .cv-btn {
         padding: 0.5rem;
         font-size: 0.8rem;
     }
-    
+
     .preview-header {
         padding: 0.75rem 1rem;
     }
-    
+
     .preview-header h3 {
         font-size: 1rem;
         margin: 0;
     }
-    
+
     .badge-model {
         font-size: 0.7rem;
         padding: 0.2rem 0.75rem;
     }
-    
+
     .btn-download {
         padding: 0.75rem;
         font-size: 0.95rem;
     }
-    
-    .btn-download i {
-        font-size: 0.9rem;
-    }
-}
 
-/* Petit mobile (moins de 480px) */
-@media (max-width: 480px) {
-    .hero-title {
-        font-size: 1.3rem;
-    }
-    
-    .models-grid {
-        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
-    }
-    
-    .cv-btn {
-        padding: 0.4rem;
-        font-size: 0.7rem;
-    }
-    
-    .cv-btn i {
-        font-size: 0.8rem;
-    }
-    
-    .preview-header {
-        flex-direction: column;
-        gap: 0.5rem;
-        text-align: center;
-    }
-    
-    .btn-download {
-        padding: 0.6rem;
-        font-size: 0.85rem;
-    }
-}
-
-/* Pour le contenu du CV en mobile */
-@media (max-width: 768px) {
-    /* Force le CV à être scrollable horizontalement */
+    /* CV scrollable horizontalement */
     #cv-block-container {
-        overflow-x: auto !important;
+        overflow-x: auto;
         -webkit-overflow-scrolling: touch;
     }
-    
-    /* Le CV conserve sa largeur A4 mais on peut scroller */
+
     #cv-block-container > div {
-        width: 210mm !important;
-        min-width: 210mm !important;
-        margin: 0 auto !important;
+        width: 210mm;
+        min-width: 210mm;
+        margin: 0 auto;
         transform: scale(0.95);
         transform-origin: center top;
     }
-    
-    /* Message pour indiquer qu'on peut scroller */
-    .preview-section {
-        position: relative;
-    }
-    
+
+    /* Indicateur de scroll */
     .preview-section::after {
         content: "← Glisser pour voir tout le CV →";
         display: block;
@@ -301,12 +258,45 @@
     }
 }
 
-/* Pour les appareils tactiles */
+/* ============================================
+   RESPONSIVE — PETIT MOBILE (≤ 480px)
+   ============================================ */
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.3rem;
+    }
+
+    .models-grid {
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    }
+
+    .cv-btn {
+        padding: 0.4rem;
+        font-size: 0.7rem;
+    }
+
+    .preview-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+
+    .btn-download {
+        padding: 0.6rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* ============================================
+   APPAREILS TACTILES
+   ============================================ */
+
 @media (hover: none) and (max-width: 768px) {
     .cv-btn:active {
         transform: scale(0.95);
     }
-    
+
     .btn-download:active {
         transform: scale(0.98);
     }

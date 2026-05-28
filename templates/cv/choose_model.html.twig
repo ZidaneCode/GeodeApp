@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Choisir un modèle de CV | Geode{% endblock %}
+{% block title %}Générateur de CV | Geode{% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
@@ -13,40 +13,35 @@
     <h1 class="hero-title">
         <i class="bi bi-file-earmark-text"></i> Générateur de CV
     </h1>
-    <p>Choisissez un modèle professionnel et téléchargez votre CV en PDF</p>
+    <p>Sélectionnez un modèle et téléchargez votre CV en PDF</p>
 </section>
 
 <div class="cv-container">
-    
+
     <div class="models-section">
         <h3><i class="bi bi-grid-3x3-gap-fill"></i> Modèles disponibles</h3>
         <div class="models-grid">
-            <button class="btn btn-primary cv-btn" data-model="1">📄 Modèle 1</button>
-            <button class="btn btn-secondary cv-btn" data-model="2">✨ Modèle 2</button>
-            <button class="btn btn-success cv-btn" data-model="3">💼 Modèle 3</button>
-            <button class="btn btn-warning cv-btn" data-model="4">🎨 Modèle 4</button>
-            <button class="btn btn-dark cv-btn" data-model="5">🖌️ Modèle 5</button>
-            <button class="btn btn-info cv-btn" data-model="6">💎 Modèle 6</button>
-            <button class="btn btn-dark cv-btn" data-model="7">⚡ Modèle 7</button>
-            <button class="btn btn-dark cv-btn" data-model="8">🏆 Modèle 8</button>
+            <button class="cv-btn active" data-model="1">Modèle 1</button>
+            <button class="cv-btn" data-model="2">Modèle 2</button>
+            <button class="cv-btn" data-model="3">Modèle 3</button>
         </div>
     </div>
-    
+
     <div class="preview-section">
-    <div class="preview-header">
-        <h3><i class="bi bi-eye"></i> Aperçu du CV</h3>
-        <div class="badge-model" id="currentModelBadge">Modèle 1</div>
+        <div class="preview-header">
+            <h3><i class="bi bi-eye"></i> Aperçu</h3>
+            <div class="badge-model" id="currentModelBadge">Modèle 1</div>
+        </div>
+
+        <div class="cv-preview-wrapper">
+            <div id="cv-block-container"></div>
+        </div>
     </div>
-    
-    <!-- SUPPRIME LE cv-wrapper - MET DIRECT LE CONTENEUR -->
-    <div id="cv-block-container" style="width: 100%; margin: 0; padding: 0;"></div>
-    
-</div>
-    
+
     <button id="download-cv" class="btn-download">
-        <i class="bi bi-download"></i> Télécharger mon CV (PDF)
+        <i class="bi bi-download"></i> Télécharger en PDF
     </button>
-    
+
 </div>
 
 {% endblock %}
