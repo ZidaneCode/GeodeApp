@@ -60,7 +60,7 @@ class SecurityController extends AbstractController
                 // on envoie le mail 
                 $context=compact('url','user');
                 $mail->send(
-                    'no-reply@geode.com',
+                    'redjdalzidane02@gmail.com',
                     $user->getEmail(),
                     'réinitialisation de mot de passe',
                     'passwordReset',

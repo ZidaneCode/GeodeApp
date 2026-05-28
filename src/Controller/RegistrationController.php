@@ -73,7 +73,7 @@ class RegistrationController extends AbstractController
             // do anything else you need here, like send an email
             //on envoi un email pour validé son compte 
             $mail->send(
-                "Ne_pas_Repondre@Geode.fr",
+                "redjdalzidane02@gmail.com",
                 $user->getEmail(),
                 "Activation de votre compte sur notre Site Geode",
                 "complementRegister",
@@ -150,7 +150,7 @@ public function resendVerif(SendMailService $mail,JWTService $jwt,UserRepository
    
     //on envoi un email pour validé son compte 
     $mail->send(
-        "Ne_pas_Repondre@Geode.fr",
+        "redjdalzidane02@gmail.com",
         $user->getEmail(),
         "Activation de votre compte sur notre Site Geode",
         "complementRegister",
