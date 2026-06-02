@@ -50,7 +50,6 @@ public function sendEmail(
 ): JsonResponse {
 
     $data = json_decode($request->getContent(), true);
-    dd($data);
 
     $senderEmail = $data['senderEmail'] ?? null;
     $message = $data['message'] ?? null;
