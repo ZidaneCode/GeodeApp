@@ -51,7 +51,7 @@
 				</p>
 			</div>
 
-			<a href="#" class="contact-link" onclick="showContactModal(event)">
+			<a href="sendEmail" class="contact-link" onclick="showContactModal(event)">
 				<i class="fas fa-paper-plane"></i>
 				Contacter
 				{{ candidate.lastName|upper }}
@@ -485,16 +485,35 @@ modal.style.display = 'none';
 }
 
 // Gestion du formulaire de contact
-document.getElementById('contactForm') ?. addEventListener('submit', function (e) {
-e.preventDefault();
-const email = document.getElementById('contactEmail').value;
-const message = document.getElementById('contactMessage').value;
+document.getElementById('contactForm')?.addEventListener('submit', async function (e) {
+    e.preventDefault();
 
-// Ici vous pouvez ajouter l'envoi AJAX vers votre backend
-alert('Message envoyé à    {{ candidate.email }}!\n\nNous vous contacterons rapidement.');
-closeModal();
-this.reset();
+    const email = document.getElementById('contactEmail').value;
+    const message = document.getElementById('contactMessage').value;
+
+    const response = await fetch('/candidate/send-email', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            senderEmail: email,
+            message: message,
+            candidateEmail: '{{ candidate.email }}'
+        })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+        alert('Message envoyé avec succès');
+        closeModal();
+        this.reset();
+    } else {
+        alert('Erreur lors de l\'envoi');
+    }
 });
+
 
 // Activer la première section par défaut
 document.querySelector('.dashboard-card.active') ?. classList.remove('active');

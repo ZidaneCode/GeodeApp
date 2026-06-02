@@ -3,7 +3,9 @@
 namespace App\Controller;
 
 use App\Repository\UserRepository;
+use App\Service\SendMailService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -40,5 +42,38 @@ final class HomeController extends AbstractController
         }
 
         return $this->redirectToRoute('app_home');
+    }
+  #[Route('/candidate/send-email', name: 'candidate_send_email', methods: ['POST'])]
+public function sendEmail(
+    Request $request,
+    SendMailService $mail
+): JsonResponse {
+
+    $data = json_decode($request->getContent(), true);
+
+    $senderEmail = $data['senderEmail'] ?? null;
+    $message = $data['message'] ?? null;
+    $candidateEmail = $data['candidateEmail'] ?? null;
+
+    if (!$senderEmail || !$message || !$candidateEmail) {
+        return $this->json([
+            'success' => false,
+            'message' => 'Données manquantes'
+        ], 400);
+    }
+
+    $mail->send(
+        'redjdalzidane02@gmail.com', // ou ton email système
+        $candidateEmail,
+        'Un recruteur vous a contacté',
+        'contactCandidate',
+        compact('senderEmail', 'message')
+    );
+
+    return $this->json([
+        'success' => true,
+        'message' => 'Votre message a été envoyé.'
+    ]);
+
     }
 }
